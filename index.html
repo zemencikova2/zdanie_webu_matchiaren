@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f3ec" />
+    <meta
+      name="description"
+      content="Matchiareň — kvalitná japonská matcha, informácie o jej pôvode a príprave."
+    />
+    <title>Matchiareň — Objav pravú chuť Matchy</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#obsah">Preskočiť na obsah</a>
+
+    <header class="site-header">
+      <a class="brand" href="#domov" aria-label="Matchiareň — domov">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#e6eadf" />
+          <path d="M22 15c-5-3-5-8-3-10 5 0 8 3 8 8-1 2-3 3-5 2Z" fill="#89a865" />
+          <path d="M24 16c2-6 7-8 10-6-1 5-4 8-10 8" fill="#557a3e" />
+          <path d="M24 15v5" fill="none" stroke="#557a3e" stroke-linecap="round" stroke-width="1.5" />
+          <path d="M11 23h25l-3.5 15h-18L11 23Z" fill="#6b8548" />
+          <path d="M35 26h2a4 4 0 0 0 0-8h-3" fill="none" stroke="#6b8548" stroke-linecap="round" stroke-width="3" />
+          <ellipse cx="23.5" cy="23" rx="12.5" ry="4" fill="#a5bf7c" />
+          <circle cx="20" cy="30" r="1.2" fill="#f3f3ec" />
+          <circle cx="27" cy="30" r="1.2" fill="#f3f3ec" />
+          <path d="M21.5 33c1.3 1.5 3.2 1.5 4.5 0" fill="none" stroke="#f3f3ec" stroke-linecap="round" stroke-width="1.2" />
+          <circle cx="16.5" cy="32" r="1.2" fill="#d79c87" />
+          <circle cx="31" cy="32" r="1.2" fill="#d79c87" />
+        </svg>
+        <span>Matchiareň</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="visually-hidden">Otvoriť navigáciu</span>
+        <span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Hlavná navigácia">
+        <a href="#domov">Domov</a>
+        <a href="#produkty">Produkty</a>
+        <a href="#o-matchi">O matchi</a>
+        <a href="#priprava">Príprava</a>
+        <a href="#cennik">Cenník</a>
+        <a href="#objednavanie">Objednávanie</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-icon cart-link" href="#objednavanie" aria-label="Košík">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 9h15l-1.2 10H5.7L4.5 9Z" />
+            <path d="M8 9V6.5a4 4 0 0 1 8 0V9" />
+            <path d="M8.5 12.5v3M15.5 12.5v3" />
+          </svg>
+          <span class="cart-count" aria-live="polite">0</span>
+        </a>
+        <button class="header-icon profile-icon" type="button" aria-label="Prihlásenie alebo registrácia" data-open-account>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3" />
+            <path d="M5 20c.4-3.6 3.3-6 7-6s6.6 2.4 7 6" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="obsah">
+      <section class="page-view" data-page="domov" aria-labelledby="home-title">
+        <div class="home-hero content-width">
+          <div class="hero-copy">
+            <p class="eyebrow">JAPONSKÁ MATCHA PRÉMIOVEJ KVALITY</p>
+            <h1 id="home-title">Objav pravú<br />chuť Matchy</h1>
+            <p class="hero-description">
+              100 % čistá matcha bez pridaných ingrediencií.<br />
+              Kvalita, o ktorej vieš všetko.
+            </p>
+            <a class="text-link" href="#o-matchi">Spoznaj našu matchu <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="mock-photo hero-photo" role="img" aria-label="Ilustračný obrázok podľa návrhu v dokumente">
+            <span class="photo-sun"></span><span class="photo-mountains"></span>
+          </div>
+        </div>
+
+        <section class="home-intro content-width" aria-labelledby="home-about-title">
+          <div class="intro-copy">
+            <h2 id="home-about-title">Spoznaj matchu</h2>
+            <p>
+              Matcha je výnimočný zelený čaj s bohatou históriou. Dozvieš sa viac o jej
+              pôvode, druhoch, účinkoch aj o tom, prečo je taká jedinečná.
+            </p>
+            <a class="text-link" href="#o-matchi">Viac o matchi <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="mock-photo intro-photo" role="img" aria-label="Ilustračný obrázok podľa návrhu v dokumente">
+            <span class="photo-sun"></span><span class="photo-mountains"></span>
+          </div>
+        </section>
+
+        <section class="home-preparation content-width" aria-labelledby="home-preparation-title">
+          <div class="mock-photo preparation-photo" role="img" aria-label="Ilustračný obrázok podľa návrhu v dokumente">
+            <span class="photo-sun"></span><span class="photo-mountains"></span>
+          </div>
+          <div class="intro-copy">
+            <h2 id="home-preparation-title">Presne podľa tvojej chuti</h2>
+            <p>
+              Objav postupy, pomôcky a recepty. Matcha sa dá pripraviť na mnoho spôsobov:
+              horúca, studená, s rastlinným mliekom aj v zdravých receptoch.
+            </p>
+            <a class="text-link" href="#priprava">Ako pripraviť matchu <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        <section class="home-categories content-width" aria-label="Kategórie produktov">
+          <a class="category-tile" href="#produkty#napoje">
+            <span>Matcha nápoje</span>
+            <span class="mock-photo tile-photo" role="img" aria-label="Ilustračný obrázok">
+              <span class="photo-sun"></span><span class="photo-mountains"></span>
+            </span>
+          </a>
+          <a class="category-tile" href="#produkty#produkty-z-matci">
+            <span>Produkty z matche</span>
+            <span class="mock-photo tile-photo" role="img" aria-label="Ilustračný obrázok">
+              <span class="photo-sun"></span><span class="photo-mountains"></span>
+            </span>
+          </a>
+          <a class="category-tile" href="#produkty#prislusenstvo">
+            <span>Príslušenstvo</span>
+            <span class="mock-photo tile-photo" role="img" aria-label="Ilustračný obrázok">
+              <span class="photo-sun"></span><span class="photo-mountains"></span>
+            </span>
+          </a>
+          <a class="category-tile" href="#produkty#darceky">
+            <span>Darčekové balenia</span>
+            <span class="mock-photo tile-photo" role="img" aria-label="Ilustračný obrázok">
+              <span class="photo-sun"></span><span class="photo-mountains"></span>
+            </span>
+          </a>
+        </section>
+      </section>
+
+      <section class="page-view" data-page="o-matchi" hidden aria-labelledby="about-title">
+        <div class="content-width">
+          <div class="section-heading">
+            <p class="eyebrow">PÔVOD · KVALITA · TRADÍCIA</p>
+            <h1 id="about-title">Cesta matchy z Japonska</h1>
+          </div>
+          <div class="origin-layout">
+            <div>
+              <p>
+                Matcha má svoje korene v Číne, odkiaľ sa v 12. storočí dostala do Japonska,
+                kde sa stala dôležitou súčasťou čajovej kultúry. V Japonsku čajovníky
+                obvykle rastú v tieni, čo dáva lístkom sýtu zelenú farbu a charakteristickú chuť.
+              </p>
+              <p>
+                Naša matcha je 100 % čistá. Záleží nám na jej pôvode, zložení aj na tom,
+                aby si vedela, čo kupuješ a ako si ju správne pripraviť.
+              </p>
+            </div>
+            <div class="mock-photo origin-photo" role="img" aria-label="Ilustračný obrázok podľa návrhu v dokumente">
+              <span class="photo-sun"></span><span class="photo-mountains"></span>
+            </div>
+          </div>
+          <ol class="timeline" aria-label="Časová os histórie matchy">
+            <li><span>12. st.</span><strong>Čaj prichádza do Japonska</strong></li>
+            <li><span>16. st.</span><strong>Rozvíja sa čajový obrad</strong></li>
+            <li><span>21. st.</span><strong>Obľúbený nápoj na celom svete</strong></li>
+          </ol>
+          <section class="benefits" aria-labelledby="benefits-title">
+            <div>
+              <h2 id="benefits-title">Účinky a výhody</h2>
+              <p>
+                Matcha je bohatá na antioxidanty, vitamíny a minerály. Vďaka prirodzenej
+                dávke zeleného čaju si ju môžeš vychutnať ako súčasť vyváženého životného štýlu.
+              </p>
+            </div>
+            <ul class="benefit-list">
+              <li><span aria-hidden="true">✦</span> Prirodzená energia</li>
+              <li><span aria-hidden="true">✦</span> Zdravý životný štýl</li>
+              <li><span aria-hidden="true">✦</span> Lepšie sústredenie</li>
+              <li><span aria-hidden="true">✦</span> Podpora metabolizmu</li>
+            </ul>
+          </section>
+          <section class="matcha-types" aria-labelledby="types-title">
+            <h2 id="types-title">Základné druhy</h2>
+            <div class="type-grid">
+              <article class="type-card">
+                <div class="mock-photo type-photo" role="img" aria-label="Ilustračný obrázok ceremoniálnej matche"><span class="photo-sun"></span><span class="photo-mountains"></span></div>
+                <h3>Matcha ceremoniál</h3>
+                <p>Jemná a najvyššej kvality. Vhodná na tradičnú prípravu.</p>
+              </article>
+              <article class="type-card">
+                <div class="mock-photo type-photo" role="img" aria-label="Ilustračný obrázok prémiovej matche"><span class="photo-sun"></span><span class="photo-mountains"></span></div>
+                <h3>Prémiová matcha</h3>
+                <p>Vyvážená chuť, ideálna na každodenné pitie.</p>
+              </article>
+              <article class="type-card">
+                <div class="mock-photo type-photo" role="img" aria-label="Ilustračný obrázok kulinárskej matche"><span class="photo-sun"></span><span class="photo-mountains"></span></div>
+                <h3>Kulinárska matcha</h3>
+                <p>Výrazná chuť na latté, pečenie a obľúbené recepty.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-view" data-page="priprava" hidden aria-labelledby="preparation-title">
+        <div class="content-width">
+          <div class="section-heading">
+            <p class="eyebrow">JEDNODUCHO A PODĽA TVOJEJ CHUTI</p>
+            <h1 id="preparation-title">Príprava matchy</h1>
+          </div>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <h2>Pomôcky</h2>
+              <ul><li>Matcha prášok</li><li>Matcha miska – chawan</li><li>Bambusová metlička – chasen</li><li>Bambusová lyžička – chashaku</li><li>Voda</li></ul>
+              <div class="mock-photo guide-photo" role="img" aria-label="Ilustračný obrázok pomôcok na prípravu"><span class="photo-sun"></span><span class="photo-mountains"></span></div>
+              <div class="video-card"><button type="button" class="play-button" aria-label="Zobraziť informáciu o videu">▶</button><span>Video: Pomôcky na prípravu</span></div>
+            </article>
+            <article class="guide-card">
+              <h2>Postup</h2>
+              <ol><li>Preosej matchu cez sitko do misky.</li><li>Pridaj horúcu, nie vriacu vodu.</li><li>Rozmiešaj metličkou do peny.</li><li>Vychutnaj si ju.</li></ol>
+              <div class="mock-photo guide-photo" role="img" aria-label="Ilustračný obrázok prípravy matche"><span class="photo-sun"></span><span class="photo-mountains"></span></div>
+              <div class="video-card"><button type="button" class="play-button" aria-label="Zobraziť informáciu o videu">▶</button><span>Video: Ako pripraviť matchu</span></div>
+            </article>
+            <article class="guide-card">
+              <h2>Tipy / triky</h2>
+              <ul><li>Použi kvalitnú 100 % matchu.</li><li>Teplota vody je približne 70–80 °C.</li><li>Vodu šľahaj metličkou do peny.</li><li>Matchu do vody vždy preosej.</li></ul>
+              <div class="mock-photo guide-photo" role="img" aria-label="Ilustračný obrázok hotovej matche"><span class="photo-sun"></span><span class="photo-mountains"></span></div>
+              <div class="video-card"><button type="button" class="play-button" aria-label="Zobraziť informáciu o videu">▶</button><span>Video: Tipy pre dokonalú penu</span></div>
+            </article>
+          </div>
+          <p class="video-notice" role="status" hidden>Video návody budú doplnené. Zatiaľ si môžeš prečítať postup vyššie.</p>
+        </div>
+      </section>
+
+      <section class="page-view" data-page="produkty" hidden aria-labelledby="products-title">
+        <div class="content-width">
+          <div class="section-heading">
+            <p class="eyebrow">100 % PRÍRODNÉ ZLOŽENIE</p>
+            <h1 id="products-title">Naša ponuka</h1>
+            <p>Prezri si sortiment Matchiarne. Každý produkt vyberáme s dôrazom na kvalitu a zloženie.</p>
+          </div>
+          <nav class="category-shortcuts" aria-label="Kategórie produktov">
+            <a href="#produkty#prislusenstvo">Príslušenstvo</a>
+            <a href="#produkty#prasky">Matcha prášky</a>
+            <a href="#produkty#produkty-z-matci">Produkty z matche</a>
+            <a href="#produkty#darceky">Darčekové balenia</a>
+          </nav>
+          <div id="product-catalog" class="product-catalog"></div>
+        </div>
+      </section>
+
+      <section class="page-view" data-page="cennik" hidden aria-labelledby="price-title">
+        <div class="content-width">
+          <div class="section-heading">
+            <p class="eyebrow">JASNÁ PONUKA, JASNÉ CENY</p>
+            <h1 id="price-title">Cenník</h1>
+            <p>Prezri si ceny produktov a vlož vybraný produkt priamo do košíka.</p>
+          </div>
+          <div id="price-catalog" class="product-catalog price-catalog"></div>
+        </div>
+      </section>
+
+      <section class="page-view" data-page="objednavanie" hidden aria-labelledby="order-title">
+        <div class="content-width">
+          <div class="section-heading">
+            <p class="eyebrow">TVOJ VÝBER</p>
+            <h1 id="order-title">Košík a objednávka</h1>
+          </div>
+          <ol class="order-steps" aria-label="Postup objednávky">
+            <li class="is-current">1. Košík</li><li>2. Doprava a platba</li><li>3. Údaje</li><li>4. Kontrola</li><li>5. Potvrdenie</li>
+          </ol>
+          <div class="order-layout">
+            <section class="cart-panel" aria-labelledby="cart-title">
+              <h2 id="cart-title">Tvoj košík</h2>
+              <div id="cart-items"></div>
+              <p class="cart-empty">Košík je zatiaľ prázdny. <a href="#produkty">Vybrať produkty</a></p>
+              <p class="cart-total">Spolu <strong id="cart-total">0,00 €</strong></p>
+            </section>
+            <form class="checkout-form">
+              <fieldset>
+                <legend>Osobné a doručovacie údaje</legend>
+                <div class="form-grid">
+                  <label>Meno<input name="first-name" autocomplete="given-name" required /></label>
+                  <label>Priezvisko<input name="last-name" autocomplete="family-name" required /></label>
+                  <label>E-mail<input type="email" name="email" autocomplete="email" required /></label>
+                  <label>Telefón<input type="tel" name="phone" autocomplete="tel" required /></label>
+                  <label class="full-field">Ulica a číslo<input name="street" autocomplete="street-address" required /></label>
+                  <label>Mesto<input name="city" autocomplete="address-level2" required /></label>
+                  <label>PSČ<input name="postal-code" autocomplete="postal-code" required /></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Doprava</legend>
+                <label class="choice"><input type="radio" name="shipping" value="packeta" checked /> Packeta</label>
+                <label class="choice"><input type="radio" name="shipping" value="post" /> Slovenská pošta</label>
+                <label class="choice"><input type="radio" name="shipping" value="dhl" /> DHL</label>
+              </fieldset>
+              <fieldset>
+                <legend>Platba</legend>
+                <label class="choice"><input type="radio" name="payment" value="card" checked /> Platobná karta</label>
+                <label class="choice"><input type="radio" name="payment" value="cod" /> Dobierka</label>
+              </fieldset>
+              <p class="demo-notice">Ukážková verzia — objednávka sa neodošle a platba sa nevykoná.</p>
+              <button class="button button-primary" type="submit">Objednať</button>
+              <p class="form-feedback" role="status" hidden></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-view" data-page="kontakt" hidden aria-labelledby="contact-title">
+        <div class="content-width">
+          <div class="section-heading">
+            <p class="eyebrow">RADI TI PORADÍME</p>
+            <h1 id="contact-title">Kontakt</h1>
+          </div>
+          <div class="contact-layout">
+            <section class="contact-details">
+              <h2>Kontaktné údaje</h2>
+              <a href="tel:+421944888555"><span aria-hidden="true">☎</span> 09 44 888 555</a>
+              <a href="mailto:matcha@gmail.com"><span aria-hidden="true">✉</span> matcha@gmail.com</a>
+              <p><span aria-hidden="true">⌖</span> Húskova 3, Žilina 010 01</p>
+            </section>
+            <form class="contact-form">
+              <h2>Napíšte nám</h2>
+              <label>Meno<input name="name" autocomplete="name" required /></label>
+              <label>E-mail<input type="email" name="email" autocomplete="email" required /></label>
+              <label>Telefón<input type="tel" name="phone" autocomplete="tel" /></label>
+              <label>Vaša otázka<textarea name="message" rows="3" required></textarea></label>
+              <button class="button button-primary" type="submit">Odoslať</button>
+              <p class="form-feedback" role="status" hidden></p>
+            </form>
+            <div class="contact-aside">
+              <div class="mock-photo contact-photo" role="img" aria-label="Ilustračný obrázok podľa návrhu v dokumente">
+                <span class="photo-sun"></span><span class="photo-mountains"></span>
+              </div>
+              <h2>Otváracie hodiny</h2>
+              <p>Pondelok – piatok<br />6:00 – 20:00</p>
+              <p>Sobota<br />6:00 – 16:00</p>
+              <p>Nedeľa<br /><strong>ZATVORENÉ</strong></p>
+            </div>
+          </div>
+          <section class="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Často kladené otázky</h2>
+            <details><summary>Je vaša matcha 100 % prírodná?</summary><p>Áno. Ponúkaná matcha je bez pridaných ingrediencií; pri každom produkte nájdeš informácie o zložení.</p></details>
+            <details><summary>Ako si vyberiem správny druh?</summary><p>Na pitie odporúčame ceremoniálnu alebo prémiovú matchu. Kulinárska sa hodí do latté a receptov.</p></details>
+            <details><summary>Ako pripraviť matchu doma?</summary><p>V návode na prípravu nájdeš pomôcky, postup aj tipy na správnu teplotu vody.</p></details>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="brand" href="#domov" aria-label="Matchiareň — domov">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#e6eadf" />
+            <path d="M22 15c-5-3-5-8-3-10 5 0 8 3 8 8-1 2-3 3-5 2Z" fill="#89a865" />
+            <path d="M24 16c2-6 7-8 10-6-1 5-4 8-10 8" fill="#557a3e" />
+            <path d="M24 15v5" fill="none" stroke="#557a3e" stroke-linecap="round" stroke-width="1.5" />
+            <path d="M11 23h25l-3.5 15h-18L11 23Z" fill="#6b8548" />
+            <path d="M35 26h2a4 4 0 0 0 0-8h-3" fill="none" stroke="#6b8548" stroke-linecap="round" stroke-width="3" />
+            <ellipse cx="23.5" cy="23" rx="12.5" ry="4" fill="#a5bf7c" />
+            <circle cx="20" cy="30" r="1.2" fill="#f3f3ec" />
+            <circle cx="27" cy="30" r="1.2" fill="#f3f3ec" />
+            <path d="M21.5 33c1.3 1.5 3.2 1.5 4.5 0" fill="none" stroke="#f3f3ec" stroke-linecap="round" stroke-width="1.2" />
+            <circle cx="16.5" cy="32" r="1.2" fill="#d79c87" />
+            <circle cx="31" cy="32" r="1.2" fill="#d79c87" />
+          </svg>
+          <span>Matchiareň</span>
+        </a>
+        <div class="social-links" aria-label="Sociálne siete">
+          <a href="#kontakt" aria-label="Facebook">f</a>
+          <a href="#kontakt" aria-label="Instagram">◎</a>
+        </div>
+        <a class="social-handle" href="#kontakt">@NATMatchiaren</a>
+      </div>
+      <nav class="footer-nav" aria-label="Navigácia v pätičke">
+        <a href="#domov">Domov</a><a href="#o-matchi">O matchi</a><a href="#priprava">Príprava</a>
+        <a href="#produkty">Produkty</a><a href="#cennik">Cenník</a><a href="#objednavanie">Objednávanie</a>
+      </nav>
+      <address class="footer-contact">
+        <a href="mailto:matcha@gmail.com">✉ matcha@gmail.com</a>
+        <a href="tel:+421944888555">☎ 09 44 888 555</a>
+        <span>⌖ Žilina, 010 01</span>
+      </address>
+      <p class="copyright">© 2026 Matchiareň</p>
+    </footer>
+
+    <dialog class="product-dialog" aria-labelledby="product-dialog-title">
+      <button class="dialog-close product-dialog-close" type="button" aria-label="Zavrieť">×</button>
+      <div class="mock-photo product-dialog-photo" role="img" aria-label="Ilustračný obrázok produktu">
+        <span class="photo-sun"></span><span class="photo-mountains"></span>
+      </div>
+      <h2 id="product-dialog-title"></h2>
+      <p class="product-dialog-price"></p>
+      <p>Ilustračný obrázok podľa návrhu v dokumente.</p>
+    </dialog>
+
+    <dialog class="account-dialog" aria-labelledby="account-title">
+      <button class="dialog-close" type="button" aria-label="Zavrieť">×</button>
+      <h2 id="account-title">Vitaj v Matchiarni</h2>
+      <div class="account-tabs" role="tablist" aria-label="Účet">
+        <button type="button" role="tab" aria-selected="true" data-account-tab="login">Prihlásenie</button>
+        <button type="button" role="tab" aria-selected="false" data-account-tab="register">Registrácia</button>
+      </div>
+      <form class="account-form" data-account-form="login">
+        <label>E-mail<input type="email" name="email" autocomplete="email" required /></label>
+        <label>Heslo<input type="password" name="password" autocomplete="current-password" required /></label>
+        <button class="button button-primary" type="submit">Prihlásiť sa</button>
+      </form>
+      <form class="account-form" data-account-form="register" hidden>
+        <label>Meno<input name="name" autocomplete="name" required /></label>
+        <label>E-mail<input type="email" name="email" autocomplete="email" required /></label>
+        <label>Telefón<input type="tel" name="phone" autocomplete="tel" required /></label>
+        <label>Heslo<input type="password" name="password" autocomplete="new-password" required /></label>
+        <button class="button button-primary" type="submit">Vytvoriť účet</button>
+      </form>
+      <p class="demo-notice">Prihlásenie a registrácia sú iba ukážkové a neukladajú údaje.</p>
+      <p class="account-feedback" role="status" hidden></p>
+    </dialog>
+  </body>
+</html>
