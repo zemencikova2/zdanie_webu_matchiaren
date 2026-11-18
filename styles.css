@@ -336,16 +336,84 @@ button {
 }
 
 .home-hero {
+  position: relative;
+  width: 100%;
+  max-width: none;
   min-height: 335px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 520px);
   align-items: center;
-  gap: 8%;
-  padding-block: 38px;
+  isolation: isolate;
+  overflow: hidden;
+  margin-inline: 0;
+  padding: 38px max(48px, calc((100% - 1120px) / 2));
+  background-image: url("img/hero1.jpg");
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+  filter: saturate(1.08) contrast(1.06);
+}
+
+.home-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(24 38 21 / 78%) 0%, rgb(24 38 21 / 58%) 48%, rgb(24 38 21 / 20%) 100%);
+  content: "";
+}
+
+.home-hero::after {
+  content: none;
 }
 
 .hero-copy {
-  padding-left: 28px;
+  position: relative;
+  z-index: 1;
+  max-width: 470px;
+  padding: 24px 28px 24px 70px;
+}
+
+.hero-botanical {
+  position: absolute;
+  z-index: 3;
+  left: 10px;
+  top: -8px;
+  width: 44px;
+  height: calc(100% - 12px);
+  overflow: visible;
+  color: rgb(243 247 228 / 58%);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: .75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 4px 8px rgb(24 38 21 / 18%));
+  pointer-events: none;
+}
+
+
+
+.home-hero .eyebrow,
+.home-hero .hero-description,
+.home-hero h1,
+.home-hero .text-link {
+  color: #fff;
+}
+
+.home-hero .text-link {
+  min-height: 42px;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 1px solid rgb(255 255 255 / 66%);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+.home-hero .text-link:hover,
+.home-hero .text-link:focus-visible {
+  background: #fff;
+  color: var(--green-dark) !important;
 }
 
 .eyebrow {
@@ -363,11 +431,13 @@ p {
 }
 
 h1 {
-  margin-bottom: 14px;
-  font-family: "Brush Script MT", "Segoe Script", cursive;
-  font-size: clamp(42px, 5vw, 68px);
-  font-weight: 600;
+  margin-bottom: 12px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: clamp(38px, 4.5vw, 58px);
+  font-style: normal;
+  font-weight: 500;
   line-height: .98;
+  letter-spacing: -.025em;
 }
 
 h2 {
@@ -1718,11 +1788,20 @@ legend,
 @media (max-width: 520px) {
   .home-hero {
     grid-template-columns: 1fr;
+    min-height: 360px;
   }
 
   .hero-copy {
-    padding-left: 6px;
+    padding-left: 56px;
   }
+
+  .hero-botanical {
+    left: 8px;
+    top: -8px;
+    width: 38px;
+    height: calc(100% - 16px);
+  }
+
 
   .hero-photo {
     width: 82%;
