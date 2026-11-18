@@ -87,6 +87,17 @@ function showPage() {
     page.hidden = page.dataset.page !== pageToShow;
   });
 
+  document.querySelectorAll(".main-nav a, .footer-nav a").forEach((link) => {
+    const linkPage = link.getAttribute("href")?.slice(1).split("#")[0];
+    const isActive = linkPage === pageToShow;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
   if (targetId) {
     requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" }));
   } else {
