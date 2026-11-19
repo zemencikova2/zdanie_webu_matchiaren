@@ -9,7 +9,7 @@
       content="Matchiareň — kvalitná japonská matcha, informácie o jej pôvode a príprave."
     />
     <title>Matchiareň — Objav pravú chuť Matchy</title>
-    <link rel="stylesheet" href="styles.css?v=35" />
+    <link rel="stylesheet" href="styles.css?v=57" />
     <script src="script.js?v=14" defer></script>
   </head>
   <body>
@@ -161,9 +161,7 @@
                 aby si vedela, čo piješ a ako si ju pripraviť tak, aby si jej chuť naplno vychutnala.
               </p>
             </div>
-            <div class="mock-photo origin-photo" role="img" aria-label="Ilustračný obrázok podľa návrhu v dokumente">
-              <span class="photo-sun"></span><span class="photo-mountains"></span>
-            </div>
+            <img class="origin-photo" src="img/obr8.jpg" alt="Tradícia prípravy a podávania matchy" />
           </div>
           <ol class="timeline" aria-label="Časová os histórie matchy">
             <li class="timeline-first"><span>12. st.</span><strong>Čaj prichádza do Japonska</strong></li>
@@ -179,27 +177,47 @@
               </p>
             </div>
             <ul class="benefit-list">
-              <li><span aria-hidden="true">✦</span> Prirodzená energia</li>
-              <li><span aria-hidden="true">✦</span> Zdravý životný štýl</li>
-              <li><span aria-hidden="true">✦</span> Lepšie sústredenie</li>
-              <li><span aria-hidden="true">✦</span> Podpora metabolizmu</li>
+              <li>
+                <span class="benefit-icon benefit-icon-energy" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><path d="M18.5 3.5 8.8 17h7l-2.3 11.5L23.2 14h-7l2.3-10.5Z" /></svg>
+                </span>
+                Prirodzená energia
+              </li>
+              <li>
+                <span class="benefit-icon benefit-icon-wellness" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><path d="M16 27c6.1 0 11-4.9 11-11S22.1 5 16 5 5 9.9 5 16s4.9 11 11 11Z" /><path d="M11 16c1.2 1.8 3 2.7 5 2.7s3.8-.9 5-2.7M11.5 12.5h.1M20.5 12.5h.1" /></svg>
+                </span>
+                Zdravý životný štýl
+              </li>
+              <li>
+                <span class="benefit-icon benefit-icon-focus" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" /><path d="M16 8v8l5 3M16 5v3M16 24v3M5 16h3M24 16h3" /></svg>
+                </span>
+                Lepšie sústredenie
+              </li>
+              <li>
+                <span class="benefit-icon benefit-icon-metabolism" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><path d="M16 27c-7-4-9-10-9-16 5 1 8 4 9 8 1-4 4-7 9-8 0 6-2 12-9 16Z" /><path d="M16 19c-2-3-4-5-7-6M16 19c2-3 4-5 7-6" /></svg>
+                </span>
+                Podpora metabolizmu
+              </li>
             </ul>
           </section>
           <section class="matcha-types" aria-labelledby="types-title">
             <h2 id="types-title">Základné druhy<span class="intro-dot">.</span></h2>
             <div class="type-grid">
               <article class="type-card">
-                <div class="mock-photo type-photo" role="img" aria-label="Ilustračný obrázok ceremoniálnej matche"><span class="photo-sun"></span><span class="photo-mountains"></span></div>
+                <img class="type-photo ceremonial-photo" src="img/obr9.png" alt="Jemne pomletá ceremoniálna matcha v miske" />
                 <h3>Matcha ceremoniál<span class="intro-dot">.</span></h3>
                 <p>Najjemnejšia kvalita s príjemnou sladkavou chuťou. Ideálna na tradičnú prípravu s vodou.</p>
               </article>
               <article class="type-card">
-                <div class="mock-photo type-photo" role="img" aria-label="Ilustračný obrázok prémiovej matche"><span class="photo-sun"></span><span class="photo-mountains"></span></div>
+                <img class="type-photo ceremonial-photo" src="img/obr10.png" alt="Prémiová matcha pripravená v miske" />
                 <h3>Prémiová matcha<span class="intro-dot">.</span></h3>
                 <p>Vyvážená chuť s jemnou zelenou arómou. Skvelá na každodennú energiu aj matcha latté.</p>
               </article>
-              <article class="type-card">
-                <div class="mock-photo type-photo" role="img" aria-label="Ilustračný obrázok kulinárskej matche"><span class="photo-sun"></span><span class="photo-mountains"></span></div>
+              <article class="type-card culinary-type-card">
+                <img class="type-photo ceremonial-photo" src="img/obr11.png" alt="Kulinárska matcha na prípravu nápojov a receptov" />
                 <h3>Kulinárska matcha<span class="intro-dot">.</span></h3>
                 <p>Výraznejšia chuť určená na latté, smoothies, pečenie aj sladké domáce recepty.</p>
               </article>

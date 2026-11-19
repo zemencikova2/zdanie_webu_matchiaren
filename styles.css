@@ -757,8 +757,13 @@ h2 {
 
 .origin-layout p {
   color: #5f6658;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 15px;
-  line-height: 1.7;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.65;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .origin-layout h2 {
@@ -774,6 +779,17 @@ h2 {
 .origin-photo {
   width: 100%;
   aspect-ratio: 1.4;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  border: 8px solid #f7f7f1;
+  border-radius: 4px;
+  outline: 1px solid #bfc7b2;
+  outline-offset: -12px;
+  box-shadow:
+    10px 12px 0 #e3b6bf,
+    16px 18px 28px rgb(49 69 43 / 16%);
+  transform: rotate(-1.2deg);
 }
 
 .timeline {
@@ -869,14 +885,20 @@ h2 {
   font-size: clamp(32px, 3.5vw, 44px);
   font-weight: 700;
   line-height: 1.08;
+  text-align: center;
 }
 
 .benefits p {
   max-width: 520px;
   margin-bottom: 0;
   color: #5f6658;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 15px;
-  line-height: 1.7;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.65;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .benefit-list {
@@ -891,12 +913,83 @@ h2 {
 .benefit-list li {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 1px solid rgb(86 115 69 / 7%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 28%);
+  color: var(--green-dark);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 3px 9px rgb(86 115 69 / 5%);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+.benefit-list li:hover {
+  background: rgb(255 255 255 / 72%);
+  box-shadow: 0 7px 16px rgb(86 115 69 / 12%);
+  transform: translateY(-2px);
 }
 
 .benefit-list span {
   color: var(--green);
-  font-size: 24px;
+  font-size: 28px;
+  line-height: 1;
+  text-shadow: 0 2px 5px rgb(86 115 69 / 18%);
+}
+
+.benefit-list .benefit-icon {
+  width: 42px;
+  height: 42px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 42px;
+  border: 2px solid #b7c69e;
+  border-radius: 50%;
+  background: #edf1df;
+  color: var(--green);
+  box-shadow: 0 4px 10px rgb(86 115 69 / 14%);
+  text-shadow: none;
+}
+
+.benefit-list .benefit-icon-wellness {
+  border-color: #e2b3a2;
+  background: #f9e8df;
+  color: #b87361;
+}
+
+.benefit-list .benefit-icon-focus {
+  border-color: #aebc92;
+  background: #edf1df;
+  color: #5d7a43;
+}
+
+.benefit-list .benefit-icon-metabolism {
+  border-color: #9fbb8a;
+  background: #dfe8d2;
+  color: #557a3e;
+}
+
+.benefit-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.benefit-icon-energy svg path {
+  fill: currentColor;
+  stroke: none;
+}
+
+.benefit-icon-metabolism svg path:first-of-type {
+  fill: rgb(120 148 71 / 24%);
 }
 
 .matcha-types {
@@ -910,7 +1003,7 @@ h2 {
   font-size: clamp(32px, 3.5vw, 44px);
   font-weight: 700;
   line-height: 1.08;
-  text-align: center;
+  text-align: left;
 }
 
 .type-grid {
@@ -920,24 +1013,52 @@ h2 {
 }
 
 .type-card h3 {
-  margin: 9px 0 4px;
+  margin: 18px 0 8px;
   color: var(--green-dark);
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 19px;
   font-weight: 700;
+  text-align: center;
+}
+
+.culinary-type-card {
+  padding-top: 12px;
 }
 
 .type-card p {
-  max-width: 290px;
+  width: min(100%, 260px);
   margin-bottom: 0;
+  margin-inline: auto;
   color: #5f6658;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 15px;
-  line-height: 1.6;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.65;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .type-photo {
   width: 100%;
   aspect-ratio: 1.8;
+}
+
+.ceremonial-photo {
+  display: block;
+  width: min(100%, 260px);
+  height: auto;
+  aspect-ratio: auto;
+  margin-inline: auto;
+  border: 5px solid #fffdf7;
+  border-radius: 20px;
+  outline: 2px solid #c8d2b8;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 7px #edf1df,
+    0 0 0 9px rgb(215 156 135 / 72%),
+    0 14px 0 #dce5ce,
+    0 21px 28px rgb(49 69 43 / 18%);
 }
 
 .guide-grid {
@@ -2231,6 +2352,11 @@ legend,
 
   .type-card h3 {
     margin-top: 0;
+  }
+
+  .type-card p {
+    width: 100%;
+    margin-inline: 0;
   }
 
   .guide-card ul,
