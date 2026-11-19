@@ -62,7 +62,7 @@ function renderCatalog(target, includePrices, includeCategoryIds) {
                     <span class="product-name">${product.name}</span>
                     ${product.caption ? `<span class="product-caption">${product.caption}</span>` : ""}
                     ${includePrices
-                      ? `<div class="product-meta"><span class="product-price">${formatPrice(product.price)}</span><button class="add-to-cart" type="button" data-add-to-cart="${product.id}" aria-label="Pridať ${product.name} do košíka">+</button></div>`
+                      ? `<div class="product-meta"><span class="product-price">${formatPrice(product.price)}</span><button class="add-to-cart" type="button" data-add-to-cart="${product.id}" aria-label="Pridať ${product.name} do košíka">+</button></div><div class="color-options" aria-label="Dostupné farebné varianty"><span></span><span></span><span></span><span></span><span></span></div>`
                       : `<div class="color-options" aria-label="Dostupné farebné varianty"><span></span><span></span><span></span><span></span><span></span></div>`}
                   </article>`,
               )
@@ -74,9 +74,7 @@ function renderCatalog(target, includePrices, includeCategoryIds) {
 }
 
 const productCatalog = document.querySelector("#product-catalog");
-const priceCatalog = document.querySelector("#price-catalog");
-renderCatalog(productCatalog, false, true);
-renderCatalog(priceCatalog, true, false);
+renderCatalog(productCatalog, true, true);
 
 function showPage() {
   const [pageName = "domov", targetId] = window.location.hash.slice(1).split("#");
