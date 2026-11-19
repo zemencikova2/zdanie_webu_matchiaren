@@ -727,9 +727,20 @@ h2 {
 
 .section-heading h1 {
   margin-bottom: 10px;
-  font-family: inherit;
-  font-size: clamp(32px, 4vw, 46px);
-  font-weight: 500;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: clamp(38px, 4.2vw, 50px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  color: var(--green-dark);
+}
+
+.section-heading h1 .intro-dot,
+.origin-layout h2 .intro-dot,
+.benefits h2 .intro-dot,
+.matcha-types h2 .intro-dot,
+.type-card h3 .intro-dot {
+  color: #d98c9d;
 }
 
 .section-heading > p:last-child {
@@ -745,7 +756,19 @@ h2 {
 }
 
 .origin-layout p {
+  color: #5f6658;
+  font-size: 15px;
   line-height: 1.7;
+}
+
+.origin-layout h2 {
+  margin-bottom: 14px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  color: var(--green-dark);
+  font-size: clamp(32px, 3.5vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.02em;
 }
 
 .origin-photo {
@@ -756,6 +779,8 @@ h2 {
 .timeline {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  justify-items: center;
   gap: 25px;
   padding: 30px 0;
   margin: 22px 0 32px;
@@ -766,18 +791,35 @@ h2 {
   position: relative;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 15px;
   min-height: 58px;
+  width: 100%;
+  text-align: center;
 }
 
 .timeline li:not(:last-child)::after {
   position: absolute;
-  top: 28px;
-  right: -20px;
-  left: 64px;
-  height: 1px;
-  background: #c7c9be;
-  content: "";
+  z-index: 2;
+  top: 8px;
+  right: -58px;
+  width: 92px;
+  height: 34px;
+  color: #d79c87;
+  content: "→";
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 34px;
+  text-align: center;
+  text-shadow: 0 3px 6px rgb(183 125 105 / 26%);
+  transform: rotate(-3deg);
+}
+
+.timeline .timeline-middle::after {
+  color: #789447;
+  text-shadow: 0 3px 6px rgb(86 115 69 / 24%);
+  transform: rotate(3deg);
 }
 
 .timeline li span {
@@ -787,10 +829,16 @@ h2 {
   display: grid;
   flex: 0 0 58px;
   place-items: center;
-  border: 1px solid #c7c9be;
+  border: 3px solid #789447;
   border-radius: 50%;
-  background: var(--page);
-  font-size: 13px;
+  background: linear-gradient(145deg, #fffef9 0%, #edf1df 100%);
+  color: var(--green-dark);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow:
+    0 5px 12px rgb(86 115 69 / 18%),
+    inset 0 0 0 4px rgb(255 255 255 / 72%);
 }
 
 .timeline li strong {
@@ -798,8 +846,11 @@ h2 {
   max-width: 130px;
   padding: 4px;
   background: var(--page);
-  font-size: 13px;
-  font-weight: 500;
+  color: #5f6658;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .benefits {
@@ -813,11 +864,19 @@ h2 {
 
 .benefits h2 {
   margin-bottom: 7px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  color: var(--green-dark);
+  font-size: clamp(32px, 3.5vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
 }
 
 .benefits p {
   max-width: 520px;
   margin-bottom: 0;
+  color: #5f6658;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 .benefit-list {
@@ -846,6 +905,11 @@ h2 {
 
 .matcha-types > h2 {
   margin-bottom: 18px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  color: var(--green-dark);
+  font-size: clamp(32px, 3.5vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
   text-align: center;
 }
 
@@ -857,15 +921,18 @@ h2 {
 
 .type-card h3 {
   margin: 9px 0 4px;
-  font-size: 15px;
-  font-weight: 500;
+  color: var(--green-dark);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
 }
 
 .type-card p {
   max-width: 290px;
   margin-bottom: 0;
-  color: var(--muted);
-  font-size: 13px;
+  color: #5f6658;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .type-photo {
@@ -2118,11 +2185,17 @@ legend,
   }
 
   .timeline li:not(:last-child)::after {
-    top: 45px;
-    bottom: -8px;
-    left: 23px;
-    width: 1px;
-    height: auto;
+    top: auto;
+    right: auto;
+    bottom: -14px;
+    left: 50%;
+    width: 34px;
+    height: 24px;
+    content: "↓";
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 24px;
+    transform: translateX(-50%);
   }
 
   .timeline li span {
