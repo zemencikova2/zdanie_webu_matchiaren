@@ -62,8 +62,9 @@ function renderCatalog(target, includePrices, includeCategoryIds) {
                     <span class="product-name">${product.name}</span>
                     ${product.caption ? `<span class="product-caption">${product.caption}</span>` : ""}
                     ${includePrices
-                      ? `<div class="product-meta"><span class="product-price">${formatPrice(product.price)}</span><button class="add-to-cart" type="button" data-add-to-cart="${product.id}" aria-label="Pridať ${product.name} do košíka">+</button></div><div class="color-options" aria-label="Dostupné farebné varianty"><span></span><span></span><span></span><span></span><span></span></div>`
-                      : `<div class="color-options" aria-label="Dostupné farebné varianty"><span></span><span></span><span></span><span></span><span></span></div>`}
+                      ? `<div class="product-meta"><span class="product-price">${formatPrice(product.price)}</span><button class="add-to-cart" type="button" data-add-to-cart="${product.id}" aria-label="Pridať ${product.name} do košíka"><span aria-hidden="true">+</span><span class="add-to-cart-label">do košíka</span></button></div>`
+                      : ""}
+                    <div class="color-options" aria-label="Dostupné farebné varianty"><span></span><span></span><span></span><span></span><span></span></div>
                   </article>`,
               )
               .join("")}

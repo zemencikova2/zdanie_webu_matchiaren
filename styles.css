@@ -334,6 +334,35 @@ button {
   padding-top: 24px;
 }
 
+.page-view[data-page="produkty"] {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+
+.page-view[data-page="produkty"] .section-heading {
+  margin-bottom: 38px;
+}
+
+.page-view[data-page="produkty"] .section-heading .eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.page-view[data-page="produkty"] .section-heading > p:last-child {
+  max-width: 620px;
+  margin-inline: auto;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 17px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.page-view[data-page="produkty"] h1::after,
+.page-view[data-page="produkty"] .product-group h2::after {
+  color: #d98c9d;
+  content: ".";
+}
+
 .page-view[hidden],
 [hidden] {
   display: none !important;
@@ -1303,19 +1332,33 @@ h2 {
 .category-shortcuts {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: 26px;
+  gap: 16px;
+  margin-bottom: 32px;
 }
 
 .category-shortcuts a {
-  padding: 13px 10px;
-  border: 1px solid var(--line);
-  background: #eeeee7;
+  min-height: 72px;
+  display: grid;
+  place-items: center;
+  padding: 16px 18px;
+  border: 2px solid #e3cbd2;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fffafa 0%, #f7edf0 100%);
+  box-shadow: 0 6px 14px rgb(130 83 99 / 8%);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
   text-align: center;
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
 .category-shortcuts a:hover {
-  border-color: var(--green);
+  border-color: #d98c9d;
+  background: linear-gradient(145deg, #fff 0%, #fbe9ef 100%);
+  color: #8f4d62;
+  box-shadow: 0 10px 22px rgb(130 83 99 / 16%);
+  transform: translateY(-3px) scale(1.015);
 }
 
 .product-group {
@@ -1326,7 +1369,9 @@ h2 {
 
 .product-group h2 {
   margin-bottom: 14px;
-  font-size: 19px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
 }
 
 .product-grid {
@@ -1366,14 +1411,18 @@ h2 {
 .product-name {
   display: block;
   margin-top: 7px;
-  font-size: 13px;
-  line-height: 1.35;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .product-caption {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .product-meta {
@@ -1382,30 +1431,72 @@ h2 {
   justify-content: space-between;
   gap: 8px;
   margin-top: 6px;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .product-price {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #e8e8df;
+  color: #4f5448;
+  box-shadow: inset 0 0 0 1px rgb(79 84 72 / 12%);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 20px;
   font-weight: 700;
-}
-
-.add-to-cart {
-  min-width: 34px;
-  min-height: 34px;
-  display: inline-grid;
-  place-items: center;
-  border: 1px solid var(--green);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--green-dark);
-  cursor: pointer;
-  font-size: 19px;
   line-height: 1;
 }
 
+.add-to-cart {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1px solid #5f8068;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e8efe3 0%, #bccdb8 100%);
+  color: #405946;
+  box-shadow: 0 5px 12px rgb(64 89 70 / 14%);
+  cursor: pointer;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.add-to-cart > [aria-hidden="true"] {
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #5f8068;
+  box-shadow: 0 2px 6px rgb(64 89 70 / 12%);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.add-to-cart-label {
+  white-space: nowrap;
+}
+
 .add-to-cart:hover {
-  background: var(--green);
+  border-color: #405946;
+  background: linear-gradient(135deg, #9eb49b 0%, #6f8f73 100%);
   color: white;
+  box-shadow: 0 8px 16px rgb(64 89 70 / 24%);
+  transform: translateY(-2px);
+}
+
+.add-to-cart:hover > [aria-hidden="true"] {
+  color: #405946;
 }
 
 .color-options {
