@@ -4,18 +4,16 @@ const pages = [...document.querySelectorAll("[data-page]")];
 const cart = new Map();
 
 const products = [
-  { id: "chasen", category: "prislusenstvo", name: "Chasen – bambusová metlička", price: 12.9 },
-  { id: "chashaku", category: "prislusenstvo", name: "Chashaku – bambusová lyžička", price: 4.9 },
-  { id: "chawan", category: "prislusenstvo", name: "Chawan – miska na matchu", price: 18.9 },
-  { id: "sito", category: "prislusenstvo", name: "Sito na matchu", price: 5.9 },
-  { id: "kyusu", category: "prislusenstvo", name: "Kyusu – čajová kanvička", price: 8.9 },
-  { id: "sada-pomocok", category: "prislusenstvo", name: "Sada – set príslušenstva", price: 39.9 },
+  { id: "chasen", category: "prislusenstvo", name: "Chasen – bambusová metlička", price: 12.9, image: "img/obr15.png" },
+  { id: "chashaku", category: "prislusenstvo", name: "Chashaku – bambusová lyžička", price: 4.9, image: "img/obr16.png" },
+  { id: "chawan", category: "prislusenstvo", name: "Chawan – miska na matchu", price: 18.9, image: "img/obr17.png" },
+  { id: "sito", category: "prislusenstvo", name: "Sito na matchu", price: 5.9, image: "img/obr18.png" },
+  { id: "kyusu", category: "prislusenstvo", name: "Kyusu – čajová kanvička", price: 8.9, image: "img/obr20.png" },
+  { id: "sada-pomocok", category: "prislusenstvo", name: "Sada – set príslušenstva", price: 39.9, image: "img/obr19.png" },
   { id: "ceremonial", category: "prasky", name: "Ceremonial Grade", price: 24.9, caption: "Jemná a najvyššej kvality" },
   { id: "premium", category: "prasky", name: "Premium Grade", price: 18.9, caption: "Vyvážená chuť" },
   { id: "culinary", category: "prasky", name: "Culinary Grade", price: 12.9, caption: "Na varenie a pečenie" },
   { id: "latte-grade", category: "prasky", name: "Latte Grade", price: 15.9, caption: "Ideálna do matcha latté" },
-  { id: "latte-mix", category: "napoje", name: "Matcha latte", price: 6.9, caption: "Na prípravu krémového latté" },
-  { id: "iced-matcha", category: "napoje", name: "Matcha na ľad", price: 7.9, caption: "Osviežujúca aj za studena" },
   { id: "energy", category: "produkty-z-matci", name: "Matcha energy 100 g", price: 5.9 },
   { id: "snack-bar", category: "produkty-z-matci", name: "Matcha snack bar", price: 6.9 },
   { id: "protein-bites", category: "produkty-z-matci", name: "Matcha protein bites", price: 8.9 },
@@ -24,24 +22,32 @@ const products = [
   { id: "chocolate", category: "produkty-z-matci", name: "Horúca čokoláda s matchou", price: 4.9 },
   { id: "cookies", category: "produkty-z-matci", name: "Sušienky s matchou", price: 6.9 },
   { id: "gift-prislusenstvo", category: "darceky", name: "Darčeková sada – Príslušenstvo", price: 44.9, colors: true },
-  { id: "gift-matcha", category: "darceky", name: "Darčeková sada – Matcha párty", price: 59.9, colors: true },
-  { id: "gift-classic", category: "darceky", name: "Darčeková sada – Klasik set", price: 29.9 },
+  { id: "gift-matcha", category: "darceky", name: "Darčeková sada – Matcha prášky", price: 59.9, colors: true },
+  { id: "gift-classic", category: "darceky", name: "Darčeková sada – Sladkosti", price: 29.9 },
 ];
 
 const categories = [
   { id: "prislusenstvo", name: "Príslušenstvo" },
   { id: "prasky", name: "Matcha prášky" },
-  { id: "napoje", name: "Matcha nápoje" },
   { id: "produkty-z-matci", name: "Produkty z matche" },
   { id: "darceky", name: "Darčekové balenia" },
 ];
 
+const categoryIcons = {
+  prislusenstvo: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 18h18l-2 8H9l-2-8Z"/><path d="M7 18c1 2.4 4.3 4 9 4s8-1.6 9-4M12 4l9 10M10 5l-3 8m7-6-4 7m9-2 3-4"/></svg>`,
+  prasky: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 10h16l-2 16H10L8 10Z"/><path d="M10 10c0-4 2.5-7 6-7s6 3 6 7M11 14h10M13 17l2 2 4-4"/></svg>`,
+  "produkty-z-matci": `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27C9 24 5 18 6 10c7 1 10 5 10 11 1-6 5-10 10-11 1 8-3 14-10 17Z"/><path d="M16 21c-3-4-6-6-10-7M16 21c3-4 6-6 10-7"/></svg>`,
+  darceky: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h22v15H5V13Zm-2-6h26v6H3V7Z"/><path d="M16 7v21M16 7C13 7 10 5 10 3c3-2 6 1 6 4Zm0 0c3 0 6-2 6-4-3-2-6 1-6 4Z"/></svg>`,
+};
+
 const formatPrice = (price) =>
   `${price.toLocaleString("sk-SK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 
-const photoMarkup = (label, className = "product-photo") => `
+const photoMarkup = (label, className = "product-photo", image = "") => `
   <span class="mock-photo ${className}" role="img" aria-label="${label}">
-    <span class="photo-sun"></span><span class="photo-mountains"></span>
+    ${image
+      ? `<img class="mock-photo-real" src="${image}" alt="${label}" />`
+      : `<span class="photo-sun"></span><span class="photo-mountains"></span>`}
   </span>`;
 
 function renderCatalog(target, includePrices, includeCategoryIds) {
@@ -50,21 +56,29 @@ function renderCatalog(target, includePrices, includeCategoryIds) {
       const groupProducts = products.filter((product) => product.category === category.id);
       return `
         <section class="product-group" ${includeCategoryIds ? `id="${category.id}"` : ""} aria-labelledby="${target.id}-${category.id}">
-          <h2 id="${target.id}-${category.id}">${category.name}</h2>
+          <h2 id="${target.id}-${category.id}"><span class="category-heading-icon">${categoryIcons[category.id]}</span><span>${category.name}</span></h2>
           <div class="product-grid">
             ${groupProducts
               .map(
                 (product) => `
                   <article class="product-card">
                     <button class="product-image-button" type="button" data-product-id="${product.id}" aria-label="Zväčšiť obrázok: ${product.name}">
-                      ${photoMarkup(`Ilustračný obrázok produktu ${product.name}`)}
+                      ${photoMarkup(`Ilustračný obrázok produktu ${product.name}`, "product-photo", product.image)}
                     </button>
                     <span class="product-name">${product.name}</span>
                     ${product.caption ? `<span class="product-caption">${product.caption}</span>` : ""}
                     ${includePrices
                       ? `<div class="product-meta"><span class="product-price">${formatPrice(product.price)}</span><button class="add-to-cart" type="button" data-add-to-cart="${product.id}" aria-label="Pridať ${product.name} do košíka"><span aria-hidden="true">+</span><span class="add-to-cart-label">do košíka</span></button></div>`
                       : ""}
-                    <div class="color-options" aria-label="Dostupné farebné varianty"><span></span><span></span><span></span><span></span><span></span></div>
+                    ${category.id === "prislusenstvo" || category.id === "darceky"
+                      ? `<div class="color-options" role="radiogroup" aria-label="Dostupné farebné varianty">
+                          <button type="button" role="radio" aria-checked="false" aria-label="Ružová" data-color-name="Ružová"></button>
+                          <button type="button" role="radio" aria-checked="false" aria-label="Žltá" data-color-name="Žltá"></button>
+                          <button type="button" role="radio" aria-checked="false" aria-label="Zelená" data-color-name="Zelená"></button>
+                          <button type="button" role="radio" aria-checked="false" aria-label="Modrá" data-color-name="Modrá"></button>
+                          <button type="button" role="radio" aria-checked="false" aria-label="Oranžovo-hnedá" data-color-name="Oranžovo-hnedá"></button>
+                        </div>`
+                      : ""}
                   </article>`,
               )
               .join("")}
@@ -111,7 +125,8 @@ function renderCart() {
   const cartItems = document.querySelector("#cart-items");
   const cartEmpty = document.querySelector(".cart-empty");
   const count = [...cart.values()].reduce((total, quantity) => total + quantity, 0);
-  const total = [...cart.entries()].reduce((sum, [id, quantity]) => {
+  const total = [...cart.entries()].reduce((sum, [key, quantity]) => {
+    const [id] = key.split("::");
     const product = products.find((item) => item.id === id);
     return sum + product.price * quantity;
   }, 0);
@@ -120,25 +135,31 @@ function renderCart() {
   document.querySelector("#cart-total").textContent = formatPrice(total);
   cartEmpty.hidden = count > 0;
   cartItems.innerHTML = [...cart.entries()]
-    .map(([id, quantity]) => {
+    .map(([key, quantity]) => {
+      const [id, colorName] = key.split("::");
       const product = products.find((item) => item.id === id);
       return `
         <article class="cart-row">
-          ${photoMarkup(`Ilustračný obrázok produktu ${product.name}`, "")}
-          <div><h3>${product.name}</h3><p>${formatPrice(product.price)} / ks</p></div>
-          <div class="quantity-controls" aria-label="Množstvo ${product.name}">
-            <button type="button" data-cart-action="decrease" data-product-id="${id}" aria-label="Znížiť množstvo">−</button>
-            <span>${quantity}</span>
-            <button type="button" data-cart-action="increase" data-product-id="${id}" aria-label="Zvýšiť množstvo">+</button>
+          ${photoMarkup(`Ilustračný obrázok produktu ${product.name}`, "", product.image)}
+          <div>
+            <h3>${product.name}</h3>
+            ${colorName ? `<p class="cart-color"><span class="cart-color-dot" data-cart-color="${colorName}"></span>Farba: ${colorName}</p>` : ""}
+            <p>${formatPrice(product.price)} / ks</p>
           </div>
-          <button type="button" class="remove-item" data-cart-action="remove" data-product-id="${id}">Odstrániť</button>
+          <div class="quantity-controls" aria-label="Množstvo ${product.name}">
+            <button type="button" data-cart-action="decrease" data-cart-key="${key}" aria-label="Znížiť množstvo">−</button>
+            <span>${quantity}</span>
+            <button type="button" data-cart-action="increase" data-cart-key="${key}" aria-label="Zvýšiť množstvo">+</button>
+          </div>
+          <button type="button" class="remove-item" data-cart-action="remove" data-cart-key="${key}">Odstrániť</button>
         </article>`;
     })
     .join("");
 }
 
-function addToCart(productId) {
-  cart.set(productId, (cart.get(productId) || 0) + 1);
+function addToCart(productId, colorName = "") {
+  const key = colorName ? `${productId}::${colorName}` : productId;
+  cart.set(key, (cart.get(key) || 0) + 1);
   renderCart();
 }
 
@@ -159,20 +180,31 @@ document.addEventListener("click", (event) => {
     menuToggle?.setAttribute("aria-expanded", "false");
   }
 
+  const colorOption = event.target.closest(".color-options button");
+  if (colorOption) {
+    const options = colorOption.closest(".color-options");
+    options.querySelectorAll("button").forEach((option) => {
+      const isSelected = option === colorOption;
+      option.setAttribute("aria-checked", String(isSelected));
+      option.classList.toggle("is-selected", isSelected);
+    });
+  }
+
   const addButton = event.target.closest("[data-add-to-cart]");
   if (addButton) {
-    addToCart(addButton.dataset.addToCart);
+    const productCard = addButton.closest(".product-card");
+    const selectedColor = productCard?.querySelector('.color-options button[aria-checked="true"]');
+    addToCart(addButton.dataset.addToCart, selectedColor?.dataset.colorName || "");
   }
 
   const cartButton = event.target.closest("[data-cart-action]");
   if (cartButton) {
-    const { productId, cartAction } = cartButton.dataset;
-    const quantity = cart.get(productId) || 0;
-    if (cartAction === "increase") cart.set(productId, quantity + 1);
-    if (cartAction === "decrease" && quantity > 1) cart.set(productId, quantity - 1);
-    if (cartAction === "decrease" || cartAction === "remove") {
-      if (quantity <= 1 || cartAction === "remove") cart.delete(productId);
-    }
+    const { cartKey, cartAction } = cartButton.dataset;
+    const quantity = cart.get(cartKey) || 0;
+    if (cartAction === "increase") cart.set(cartKey, quantity + 1);
+    if (cartAction === "decrease" && quantity > 1) cart.set(cartKey, quantity - 1);
+    if (cartAction === "decrease" && quantity <= 1) cart.delete(cartKey);
+    if (cartAction === "remove") cart.delete(cartKey);
     renderCart();
   }
 
@@ -209,6 +241,10 @@ document.querySelectorAll(".product-catalog").forEach((catalog) => {
     const dialog = document.querySelector(".product-dialog");
     dialog.querySelector("h2").textContent = product.name;
     dialog.querySelector(".product-dialog-photo").setAttribute("aria-label", `Ilustračný obrázok produktu ${product.name}`);
+    const dialogPhoto = dialog.querySelector(".product-dialog-photo");
+    dialogPhoto.innerHTML = product.image
+      ? `<img class="mock-photo-real" src="${product.image}" alt="Ilustračný obrázok produktu ${product.name}" />`
+      : `<span class="photo-sun"></span><span class="photo-mountains"></span>`;
     dialog.querySelector(".product-dialog-price").textContent = formatPrice(product.price);
     dialog.showModal();
   });
