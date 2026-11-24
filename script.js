@@ -4,23 +4,23 @@ const pages = [...document.querySelectorAll("[data-page]")];
 const cart = new Map();
 
 const products = [
-  { id: "chasen", category: "prislusenstvo", name: "Chasen – bambusová metlička", price: 12.9, image: "img/obr15.png" },
-  { id: "chashaku", category: "prislusenstvo", name: "Chashaku – bambusová lyžička", price: 4.9, image: "img/obr16.png" },
+  { id: "chasen", category: "prislusenstvo", name: "Chasen – bambusová metlička", price: 12.9, image: "img/chasen.png", showCatalogImage: true },
+  { id: "chashaku", category: "prislusenstvo", name: "Chashaku – bambusová lyžička", price: 4.9, image: "img/chashaku.png", showCatalogImage: true },
   { id: "chawan", category: "prislusenstvo", name: "Chawan – miska na matchu", price: 18.9, image: "img/obr17.png" },
-  { id: "sito", category: "prislusenstvo", name: "Sito na matchu", price: 5.9, image: "img/obr18.png" },
+  { id: "sito", category: "prislusenstvo", name: "Sito na matchu", price: 5.9, image: "img/sito.png", showCatalogImage: true },
   { id: "kyusu", category: "prislusenstvo", name: "Kyusu – čajová kanvička", price: 8.9, image: "img/obr20.png" },
   { id: "sada-pomocok", category: "prislusenstvo", name: "Sada – set príslušenstva", price: 39.9, image: "img/obr19.png" },
-  { id: "ceremonial", category: "prasky", name: "Ceremonial Grade", price: 24.9, caption: "Jemná a najvyššej kvality" },
-  { id: "premium", category: "prasky", name: "Premium Grade", price: 18.9, caption: "Vyvážená chuť" },
-  { id: "culinary", category: "prasky", name: "Culinary Grade", price: 12.9, caption: "Na varenie a pečenie" },
-  { id: "latte-grade", category: "prasky", name: "Latte Grade", price: 15.9, caption: "Ideálna do matcha latté" },
-  { id: "energy", category: "produkty-z-matci", name: "Matcha energy 100 g", price: 5.9 },
-  { id: "snack-bar", category: "produkty-z-matci", name: "Matcha snack bar", price: 6.9 },
-  { id: "protein-bites", category: "produkty-z-matci", name: "Matcha protein bites", price: 8.9 },
-  { id: "protective", category: "produkty-z-matci", name: "Matcha proteínové tyčinky", price: 2.9 },
-  { id: "granola", category: "produkty-z-matci", name: "Matcha granola 250 g", price: 7.9 },
-  { id: "chocolate", category: "produkty-z-matci", name: "Horúca čokoláda s matchou", price: 4.9 },
-  { id: "cookies", category: "produkty-z-matci", name: "Sušienky s matchou", price: 6.9 },
+  { id: "ceremonial", category: "prasky", name: "Ceremonial Grade", price: 24.9, caption: "Jemná a najvyššej kvality", image: "img/ceremonial.png", showCatalogImage: true },
+  { id: "premium", category: "prasky", name: "Premium Grade", price: 18.9, caption: "Vyvážená chuť", image: "img/premium.png", showCatalogImage: true },
+  { id: "culinary", category: "prasky", name: "Culinary Grade", price: 12.9, caption: "Na varenie a pečenie", image: "img/culinary.png", showCatalogImage: true },
+  { id: "latte-grade", category: "prasky", name: "Latte Grade", price: 15.9, caption: "Ideálna do matcha latté", image: "img/late.png", showCatalogImage: true },
+  { id: "energy", category: "produkty-z-matci", name: "Matcha energy 100 g", price: 5.9, image: "img/menegry.png", showCatalogImage: true },
+  { id: "snack-bar", category: "produkty-z-matci", name: "Matcha snack bar", price: 6.9, image: "img/snackbar.png", showCatalogImage: true },
+  { id: "protein-bites", category: "produkty-z-matci", name: "Matcha protein bites", price: 8.9, image: "img/bites.png", showCatalogImage: true },
+  { id: "protective", category: "produkty-z-matci", name: "Matcha proteínové tyčinky", price: 2.9, image: "img/ticinka.png", showCatalogImage: true },
+  { id: "granola", category: "produkty-z-matci", name: "Matcha granola 250 g", price: 7.9, image: "img/granola.png", showCatalogImage: true },
+  { id: "chocolate", category: "produkty-z-matci", name: "Horúca čokoláda s matchou", price: 4.9, image: "img/cokolada.png", showCatalogImage: true },
+  { id: "cookies", category: "produkty-z-matci", name: "Sušienky s matchou", price: 6.9, image: "img/susienky.png", showCatalogImage: true },
   { id: "gift-prislusenstvo", category: "darceky", name: "Darčeková sada – Príslušenstvo", price: 44.9, colors: true },
   { id: "gift-matcha", category: "darceky", name: "Darčeková sada – Matcha prášky", price: 59.9, colors: true },
   { id: "gift-classic", category: "darceky", name: "Darčeková sada – Sladkosti", price: 29.9 },
@@ -43,8 +43,8 @@ const categoryIcons = {
 const formatPrice = (price) =>
   `${price.toLocaleString("sk-SK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 
-const photoMarkup = (label, className = "product-photo", image = "") => `
-  <span class="mock-photo ${className}" role="img" aria-label="${label}">
+const photoMarkup = (label, image = "", className = "") => `
+  <span class="mock-photo${className ? ` ${className}` : ""}" role="img" aria-label="${label}">
     ${image
       ? `<img class="mock-photo-real" src="${image}" alt="${label}" />`
       : `<span class="photo-sun"></span><span class="photo-mountains"></span>`}
@@ -62,15 +62,15 @@ function renderCatalog(target, includePrices, includeCategoryIds) {
               .map(
                 (product) => `
                   <article class="product-card">
-                    <button class="product-image-button" type="button" data-product-id="${product.id}" aria-label="Zväčšiť obrázok: ${product.name}">
-                      ${photoMarkup(`Ilustračný obrázok produktu ${product.name}`, "product-photo", product.image)}
-                    </button>
+                    ${product.showCatalogImage && product.image
+                      ? photoMarkup(`Ilustračný obrázok produktu ${product.name}`, product.image, "product-photo product-photo-featured")
+                      : `<span class="mock-photo product-photo" aria-hidden="true"></span>`}
                     <span class="product-name">${product.name}</span>
                     ${product.caption ? `<span class="product-caption">${product.caption}</span>` : ""}
                     ${includePrices
                       ? `<div class="product-meta"><span class="product-price">${formatPrice(product.price)}</span><button class="add-to-cart" type="button" data-add-to-cart="${product.id}" aria-label="Pridať ${product.name} do košíka"><span aria-hidden="true">+</span><span class="add-to-cart-label">do košíka</span></button></div>`
                       : ""}
-                    ${category.id === "prislusenstvo" || category.id === "darceky"
+                    ${(category.id === "prislusenstvo" && !["chasen", "chashaku", "sito"].includes(product.id)) || product.id === "gift-prislusenstvo"
                       ? `<div class="color-options" role="radiogroup" aria-label="Dostupné farebné varianty">
                           <button type="button" role="radio" aria-checked="false" aria-label="Ružová" data-color-name="Ružová"></button>
                           <button type="button" role="radio" aria-checked="false" aria-label="Žltá" data-color-name="Žltá"></button>
@@ -140,7 +140,7 @@ function renderCart() {
       const product = products.find((item) => item.id === id);
       return `
         <article class="cart-row">
-          ${photoMarkup(`Ilustračný obrázok produktu ${product.name}`, "", product.image)}
+          ${photoMarkup(`Ilustračný obrázok produktu ${product.name}`, product.image)}
           <div>
             <h3>${product.name}</h3>
             ${colorName ? `<p class="cart-color"><span class="cart-color-dot" data-cart-color="${colorName}"></span>Farba: ${colorName}</p>` : ""}
@@ -231,27 +231,6 @@ document.querySelector("[data-open-account]").addEventListener("click", () => ac
 document.querySelector("[data-close-account]").addEventListener("click", () => accountDialog.close());
 accountDialog.addEventListener("click", (event) => {
   if (event.target === accountDialog) accountDialog.close();
-});
-
-document.querySelectorAll(".product-catalog").forEach((catalog) => {
-  catalog.addEventListener("click", (event) => {
-    const imageButton = event.target.closest(".product-image-button");
-    if (!imageButton) return;
-    const product = products.find((item) => item.id === imageButton.dataset.productId);
-    const dialog = document.querySelector(".product-dialog");
-    dialog.querySelector("h2").textContent = product.name;
-    dialog.querySelector(".product-dialog-photo").setAttribute("aria-label", `Ilustračný obrázok produktu ${product.name}`);
-    const dialogPhoto = dialog.querySelector(".product-dialog-photo");
-    dialogPhoto.innerHTML = product.image
-      ? `<img class="mock-photo-real" src="${product.image}" alt="Ilustračný obrázok produktu ${product.name}" />`
-      : `<span class="photo-sun"></span><span class="photo-mountains"></span>`;
-    dialog.querySelector(".product-dialog-price").textContent = formatPrice(product.price);
-    dialog.showModal();
-  });
-});
-
-document.querySelector(".product-dialog-close").addEventListener("click", () => {
-  document.querySelector(".product-dialog").close();
 });
 
 document.querySelectorAll(".checkout-form, .contact-form, .account-form").forEach((form) => {

@@ -1557,27 +1557,22 @@ h2 {
   min-width: 0;
 }
 
-.product-image-button {
-  position: relative;
-  width: 100%;
-  display: block;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: zoom-in;
-}
-
 .product-photo {
   width: 100%;
   aspect-ratio: 1.28;
 }
 
-.product-photo::before {
-  inset: 3px;
+.product-photo-featured {
+  border: 5px solid #f7f7f1;
+  border-radius: 12px;
+  background: #f3ece3;
+  box-shadow: 0 8px 18px rgb(49 69 43 / 14%);
 }
 
-.product-image-button:hover .product-photo {
-  border-color: #b7bbb6;
+.product-photo-featured .mock-photo-real {
+  border-radius: 6px;
+  background: #f7f7f1;
+  object-fit: contain;
 }
 
 .product-name {
@@ -2179,8 +2174,7 @@ legend,
   font-size: 10px;
 }
 
-.account-dialog,
-.product-dialog {
+.account-dialog {
   width: min(440px, calc(100% - 32px));
   max-height: min(90vh, 760px);
   padding: 28px;
@@ -2189,34 +2183,8 @@ legend,
   color: var(--ink);
 }
 
-.account-dialog::backdrop,
-.product-dialog::backdrop {
+.account-dialog::backdrop {
   background: rgb(26 31 22 / 48%);
-}
-
-.product-dialog {
-  width: min(520px, calc(100% - 32px));
-}
-
-.product-dialog-photo {
-  width: 100%;
-  margin-bottom: 15px;
-  aspect-ratio: 1.4;
-}
-
-.product-dialog h2 {
-  margin-bottom: 4px;
-  font-size: 21px;
-}
-
-.product-dialog p {
-  margin-bottom: 6px;
-  color: var(--muted);
-}
-
-.product-dialog .product-dialog-price {
-  color: var(--green-dark);
-  font-weight: 700;
 }
 
 .account-dialog h2 {
@@ -2285,10 +2253,6 @@ legend,
   box-shadow: 0 4px 12px rgb(196 61 61 / 22%);
   transform: rotate(8deg) scale(1.12);
   outline: none;
-}
-
-.product-dialog-close {
-  z-index: 1;
 }
 
 .account-tabs {
