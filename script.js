@@ -222,26 +222,60 @@ document.addEventListener("click", (event) => {
     document.querySelectorAll("[data-account-form]").forEach((form) => {
       form.hidden = form.dataset.accountForm !== selectedTab;
     });
-    document.querySelector(".account-feedback").hidden = true;
   }
 });
 
 const accountDialog = document.querySelector(".account-dialog");
+const successDialog = document.querySelector(".success-dialog");
 document.querySelector("[data-open-account]").addEventListener("click", () => accountDialog.showModal());
 document.querySelector("[data-close-account]").addEventListener("click", () => accountDialog.close());
 accountDialog.addEventListener("click", (event) => {
   if (event.target === accountDialog) accountDialog.close();
 });
 
+document.querySelectorAll("[data-close-success]").forEach((button) => {
+  button.addEventListener("click", () => successDialog.close());
+});
+successDialog.addEventListener("click", (event) => {
+  if (event.target === successDialog) successDialog.close();
+});
+document.querySelector("[data-success-action]").addEventListener("click", (event) => {
+  const destination = event.currentTarget.dataset.destination;
+  successDialog.close();
+  if (destination) window.location.hash = destination;
+});
+
 document.querySelectorAll(".checkout-form, .contact-form, .account-form").forEach((form) => {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const feedback = form.querySelector(".form-feedback") || document.querySelector(".account-feedback");
-    feedback.textContent = form.classList.contains("checkout-form")
-      ? "Toto je ukážková verzia. Objednávka nebola odoslaná."
-      : form.classList.contains("contact-form")
-        ? "Ďakujeme za správu. Kontaktný formulár v ukážkovej verzii správu neodosiela."
-        : "Táto ukážková verzia neukladá používateľské údaje.";
-    feedback.hidden = false;
+    const isAccountForm = form.classList.contains("account-form");
+    const isCheckoutForm = form.classList.contains("checkout-form");
+    const isContactForm = form.classList.contains("contact-form");
+    if (isAccountForm || isCheckoutForm || isContactForm) {
+      const isRegistration = form.dataset.accountForm === "register";
+      document.querySelector("#success-title").textContent = isCheckoutForm
+        ? "Ďakujeme za objednávku!"
+        : isContactForm
+          ? "Ďakujeme za vašu otázku!"
+          : isRegistration
+            ? "Vitaj v Matchiarni!"
+            : "Vitaj späť!";
+      document.querySelector("#success-message").textContent = isCheckoutForm
+        ? "Ďakujeme za tvoju objednávku. Tešíme sa na tvoj ďalší nákup! Toto je ukážková verzia, objednávka sa preto v skutočnosti neodoslala."
+        : isContactForm
+          ? "Budeme sa jej venovať čo najskôr. Toto je ukážková verzia, preto sa správa v skutočnosti neodoslala."
+          : isRegistration
+            ? "Registrácia prebehla úspešne. Toto je ukážková verzia, preto sa tvoje údaje neukladajú."
+            : "Prihlásenie prebehlo úspešne. Toto je ukážková verzia, preto sa tvoje údaje neoverujú ani neukladajú.";
+      const successAction = document.querySelector("[data-success-action]");
+      successAction.textContent = isCheckoutForm
+        ? "Späť k produktom"
+        : isContactForm
+          ? "Návrat na domovskú stránku"
+          : "Pokračovať";
+      successAction.dataset.destination = isCheckoutForm ? "#produkty" : isContactForm ? "#domov" : "";
+      if (isAccountForm) accountDialog.close();
+      successDialog.showModal();
+    }
   });
 });

@@ -855,7 +855,43 @@ h2 {
   color: var(--green-dark);
 }
 
+.page-view[data-page="objednavanie"] .section-heading {
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+
+.page-view[data-page="kontakt"] .section-heading {
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+
+.checkout-heading-icon {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid rgb(120 148 71 / 24%);
+  border-radius: 50%;
+  background: #e9eee1;
+  color: var(--green-dark);
+}
+
+.checkout-heading-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .section-heading h1 .intro-dot,
+.cart-panel h2 .intro-dot,
+.checkout-form legend .intro-dot,
 .origin-layout h2 .intro-dot,
 .benefits h2 .intro-dot,
 .matcha-types h2 .intro-dot,
@@ -1717,29 +1753,6 @@ h2 {
   transform: scale(1.24);
 }
 
-.order-steps {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 0;
-  margin: 0 0 30px;
-  list-style: none;
-}
-
-.order-steps li {
-  flex: 1;
-  padding: 12px 6px;
-  border-bottom: 2px solid #d5d7cf;
-  color: var(--muted);
-  text-align: center;
-  font-size: 13px;
-}
-
-.order-steps .is-current {
-  border-color: var(--green);
-  color: var(--ink);
-}
-
 .order-layout {
   display: grid;
   grid-template-columns: .9fr 1.1fr;
@@ -1754,8 +1767,20 @@ h2 {
 }
 
 .cart-panel h2 {
-  margin-bottom: 14px;
-  font-size: 19px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 16px;
+  border: 1px solid rgb(120 148 71 / 20%);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #f0f3e8, #fffefa);
+  color: var(--green-dark);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  box-shadow: 0 3px 9px rgb(49 69 43 / 7%);
 }
 
 .cart-row {
@@ -1843,21 +1868,54 @@ h2 {
 }
 
 .cart-empty {
-  padding: 18px 0;
+  padding: 18px 4px 20px;
+  margin: 0;
   color: var(--muted);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .cart-empty a {
+  display: inline-block;
+  margin-top: 7px;
   color: var(--green-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cart-empty a:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .cart-total {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding-top: 12px;
+  gap: 12px;
+  padding-top: 14px;
   margin: 0;
   border-top: 1px solid var(--line);
+}
+
+.cart-total-label {
+  color: #4f5448;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.cart-total strong {
+  padding: 7px 13px;
+  border: 1px solid rgb(120 148 71 / 20%);
+  border-radius: 999px;
+  background: #e9eee1;
+  color: var(--green-dark);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
 }
 
 .checkout-form,
@@ -1881,6 +1939,23 @@ legend,
   font-weight: 500;
 }
 
+.checkout-form legend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid rgb(120 148 71 / 20%);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #f0f3e8, #fffefa);
+  color: var(--green-dark);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  box-shadow: 0 3px 9px rgb(49 69 43 / 7%);
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1893,6 +1968,13 @@ legend,
   display: grid;
   gap: 4px;
   font-size: 13px;
+}
+
+.checkout-form label:not(.choice) {
+  color: #4f5448;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .full-field {
@@ -1912,6 +1994,33 @@ legend,
   color: var(--ink);
 }
 
+.checkout-form input:not([type="radio"]) {
+  min-height: 44px;
+  padding: 9px 12px;
+  border-color: #c9cdbf;
+  border-radius: 8px;
+  background: #fffefa;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 15px;
+  font-weight: 400;
+  transition:
+    border-color .18s ease,
+    box-shadow .18s ease,
+    background-color .18s ease;
+}
+
+.checkout-form input:not([type="radio"])::placeholder {
+  color: #96988e;
+  opacity: 1;
+}
+
+.checkout-form input:not([type="radio"]):focus-visible {
+  border-color: #789447;
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(120 148 71 / 18%);
+}
+
 .contact-form textarea {
   resize: vertical;
 }
@@ -1921,6 +2030,53 @@ legend,
   align-items: center;
   gap: 8px !important;
   padding: 5px 0;
+}
+
+.checkout-form .choice {
+  min-height: 48px;
+  gap: 11px !important;
+  padding: 10px 14px;
+  margin-top: 8px;
+  border: 1px solid #d9dccf;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #4f5448;
+  cursor: pointer;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  transition:
+    border-color .18s ease,
+    background-color .18s ease,
+    box-shadow .18s ease,
+    transform .18s ease;
+}
+
+.checkout-form .choice:hover {
+  border-color: #aab998;
+  background: #f8f9f3;
+  transform: translateX(2px);
+}
+
+.checkout-form .choice:has(input:checked) {
+  border-color: #8da275;
+  background: #edf1e5;
+  box-shadow: inset 0 0 0 1px rgb(120 148 71 / 12%);
+  color: var(--green-dark);
+}
+
+.checkout-form .choice input[type="radio"] {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin: 0;
+  accent-color: #648342;
+  cursor: pointer;
+}
+
+.checkout-form .choice input[type="radio"]:focus-visible {
+  outline: 3px solid rgb(215 156 135 / 72%);
+  outline-offset: 3px;
 }
 
 .button {
@@ -1946,6 +2102,17 @@ legend,
   font-size: 12px;
 }
 
+.checkout-form > .demo-notice {
+  padding: 12px 14px;
+  border-left: 3px solid #d79c87;
+  border-radius: 8px;
+  background: #f7f1e9;
+  color: #6b625a;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .form-feedback {
   padding: 10px 12px;
   margin: 0;
@@ -1956,14 +2123,47 @@ legend,
 .contact-layout {
   display: grid;
   grid-template-columns: .8fr 1.1fr .9fr;
-  gap: 34px;
+  gap: 24px;
   align-items: start;
 }
 
+.page-view[data-page="kontakt"] {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+
+.contact-details,
+.contact-form,
+.contact-aside {
+  padding: 22px;
+  border: 1px solid #e0dfd3;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fbfaf4, #f3f2e9);
+  box-shadow: 0 8px 20px rgb(49 69 43 / 7%);
+}
+
 .contact-details h2,
-.contact-aside h2 {
-  margin-bottom: 15px;
+.contact-form h2,
+.contact-aside h2,
+.faq h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  margin: 0 0 15px;
+  border: 1px solid rgb(120 148 71 / 20%);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #f0f3e8, #fffefa);
+  color: var(--green-dark);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  box-shadow: 0 3px 9px rgb(49 69 43 / 7%);
+}
+
+.contact-details h2,
+.contact-form h2 {
+  justify-content: flex-start;
 }
 
 .contact-details a,
@@ -1971,21 +2171,98 @@ legend,
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
+  margin: 0 0 15px;
   color: var(--green-dark);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-.contact-details span {
+.contact-details a:last-child,
+.contact-details p:last-child {
+  margin-bottom: 0;
+}
+
+.contact-details .contact-method-icon {
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  flex: 0 0 30px;
+  place-items: center;
+  border: 1px solid rgb(120 148 71 / 20%);
+  border-radius: 50%;
+  background: #e9eee1;
+  color: var(--green-dark);
   font-size: 21px;
 }
 
+.contact-method-icon svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .contact-form {
-  gap: 10px;
-  padding: 0;
+  gap: 13px;
+}
+
+.contact-form label {
+  color: #4f5448;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #c9cdbf;
+  border-radius: 8px;
+  background: #fffefa;
+  color: var(--ink);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 15px;
+  transition:
+    border-color .18s ease,
+    box-shadow .18s ease,
+    background-color .18s ease;
+}
+
+.contact-form textarea {
+  min-height: 100px;
+  line-height: 1.5;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #96988e;
+  opacity: 1;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  border-color: #789447;
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(120 148 71 / 18%);
+}
+
+.contact-form .button-primary {
+  justify-self: center;
+  min-width: 190px;
 }
 
 .contact-aside {
   text-align: center;
+}
+
+.contact-aside h2 {
+  justify-content: center;
 }
 
 .contact-photo {
@@ -1995,17 +2272,38 @@ legend,
 }
 
 .contact-aside h2 {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .contact-aside p {
-  margin-bottom: 8px;
-  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  margin: 0;
+  border-bottom: 1px solid #e2e1d7;
+  color: #5f6658;
+  font-size: 14px;
+}
+
+.contact-aside p:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.contact-aside p strong {
+  color: var(--green-dark);
+  font-weight: 700;
 }
 
 .faq {
-  max-width: 800px;
-  margin: 45px auto 0;
+  max-width: none;
+  padding: 22px;
+  margin: 28px 0 0;
+  border: 1px solid #e0dfd3;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fbfaf4, #f3f2e9);
+  box-shadow: 0 8px 20px rgb(49 69 43 / 7%);
 }
 
 .faq h2 {
@@ -2013,18 +2311,24 @@ legend,
 }
 
 .faq details {
-  padding: 13px 0;
+  padding: 14px 10px;
   border-bottom: 1px solid var(--line);
 }
 
 .faq summary {
   cursor: pointer;
+  color: var(--green-dark);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .faq details p {
   margin: 10px 0 0;
   color: var(--muted);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .site-footer {
@@ -2174,7 +2478,8 @@ legend,
   font-size: 10px;
 }
 
-.account-dialog {
+.account-dialog,
+.success-dialog {
   width: min(440px, calc(100% - 32px));
   max-height: min(90vh, 760px);
   padding: 28px;
@@ -2183,7 +2488,8 @@ legend,
   color: var(--ink);
 }
 
-.account-dialog::backdrop {
+.account-dialog::backdrop,
+.success-dialog::backdrop {
   background: rgb(26 31 22 / 48%);
 }
 
@@ -2205,6 +2511,129 @@ legend,
     radial-gradient(circle at 12% 18%, rgb(215 156 135 / 16%) 0 54px, transparent 55px),
     radial-gradient(circle at 88% 80%, rgb(120 148 71 / 12%) 0 70px, transparent 71px),
     linear-gradient(145deg, #fbfaf4 0%, var(--page) 62%, #f1eee3 100%);
+}
+
+.success-dialog {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d6d0c5;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 12% 18%, rgb(215 156 135 / 16%) 0 54px, transparent 55px),
+    radial-gradient(circle at 88% 80%, rgb(120 148 71 / 12%) 0 70px, transparent 71px),
+    linear-gradient(145deg, #fbfaf4 0%, var(--page) 62%, #f1eee3 100%);
+  text-align: center;
+  box-shadow: 0 18px 55px rgb(26 31 22 / 24%);
+}
+
+.success-dialog-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin: 4px auto 14px;
+  border: 1px solid rgb(120 148 71 / 25%);
+  border-radius: 50%;
+  background: #edf1e5;
+  box-shadow: 0 5px 14px rgb(86 115 69 / 14%);
+}
+
+.success-dialog-icon svg {
+  width: 58px;
+  height: 58px;
+  overflow: visible;
+  fill: #e6eadf;
+  stroke: #6b8548;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.success-dialog-icon .success-cup {
+  fill: #a5bf7c;
+}
+
+.success-dialog-icon .success-leaf {
+  fill: #89a865;
+}
+
+.success-dialog-icon .success-eye {
+  fill: #557a3e;
+  stroke: none;
+}
+
+.success-dialog-icon .success-smile {
+  fill: none;
+  stroke: #557a3e;
+}
+
+.success-dialog h2 {
+  margin: 0 0 10px;
+  color: var(--green-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+}
+
+.success-dialog p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+}
+
+.account-dialog .account-form .button,
+.checkout-form .button-primary,
+.contact-form .button-primary,
+.success-dialog .button {
+  min-height: 48px;
+  padding: 11px 28px;
+  border: 1px solid #54733d;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #789447, #557a3e);
+  box-shadow: 0 5px 12px rgb(86 115 69 / 22%);
+  color: #fff;
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    background .18s ease;
+}
+
+.account-dialog .account-form .button:hover,
+.checkout-form .button-primary:hover,
+.contact-form .button-primary:hover,
+.success-dialog .button:hover {
+  background: linear-gradient(135deg, #69883d, #456833);
+  box-shadow: 0 7px 16px rgb(86 115 69 / 28%);
+  transform: translateY(-2px);
+}
+
+.account-dialog .account-form .button:focus-visible,
+.checkout-form .button-primary:focus-visible,
+.contact-form .button-primary:focus-visible,
+.success-dialog .button:focus-visible {
+  outline: 3px solid rgb(215 156 135 / 72%);
+  outline-offset: 3px;
+}
+
+.account-dialog .account-form .button:active,
+.checkout-form .button-primary:active,
+.contact-form .button-primary:active,
+.success-dialog .button:active {
+  box-shadow: 0 3px 7px rgb(86 115 69 / 22%);
+  transform: translateY(0);
+}
+
+.checkout-form .button-primary {
+  justify-self: center;
+  min-width: 220px;
+}
+
+.success-dialog .button {
+  min-width: 150px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .01em;
 }
 
 .account-illustration {
@@ -2319,8 +2748,7 @@ legend,
   display: none;
 }
 
-.account-dialog .demo-notice,
-.account-feedback {
+.account-dialog .demo-notice {
   margin: 0;
 }
 
@@ -2660,16 +3088,6 @@ legend,
     gap: 20px;
   }
 
-  .order-steps {
-    overflow-x: auto;
-    justify-content: flex-start;
-  }
-
-  .order-steps li {
-    min-width: 110px;
-    font-size: 11px;
-  }
-
   .contact-layout {
     gap: 22px;
   }
@@ -2859,10 +3277,6 @@ legend,
 
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .order-steps li {
-    min-width: 95px;
   }
 
   .cart-panel,
