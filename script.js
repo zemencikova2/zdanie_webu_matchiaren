@@ -364,9 +364,48 @@ document.addEventListener("keydown", (event) => {
 
 const accountDialog = document.querySelector(".account-dialog");
 const successDialog = document.querySelector(".success-dialog");
+const profileIcon = document.querySelector("[data-open-account]");
+const accountTabs = document.querySelector(".account-tabs");
+const accountSession = document.querySelector("[data-account-session]");
+const accountSessionName = document.querySelector("[data-account-name]");
+const accountSessionEmail = document.querySelector("[data-account-email]");
+let demoAccountSession = null;
 let pendingCheckoutReset = false;
-document.querySelector("[data-open-account]").addEventListener("click", () => accountDialog.showModal());
+
+function updateAccountView() {
+  const isSignedIn = demoAccountSession !== null;
+  profileIcon.classList.toggle("is-signed-in", isSignedIn);
+  profileIcon.setAttribute(
+    "aria-label",
+    isSignedIn
+      ? `Používateľský účet: ${demoAccountSession.name} (ukážkovo prihlásený)`
+      : "Prihlásenie alebo registrácia",
+  );
+  profileIcon.title = isSignedIn ? demoAccountSession.name : "";
+  accountTabs.hidden = isSignedIn;
+  accountSession.hidden = !isSignedIn;
+  if (!isSignedIn) {
+    document.querySelectorAll("[data-account-tab]").forEach((tab) => {
+      tab.setAttribute("aria-selected", String(tab.dataset.accountTab === "login"));
+    });
+  }
+  document.querySelectorAll("[data-account-form]").forEach((form) => {
+    form.hidden = isSignedIn || form.dataset.accountForm !== "login";
+  });
+
+  if (isSignedIn) {
+    accountSessionName.textContent = demoAccountSession.name;
+    accountSessionEmail.textContent = demoAccountSession.email;
+  }
+}
+
+updateAccountView();
+profileIcon.addEventListener("click", () => accountDialog.showModal());
 document.querySelector("[data-close-account]").addEventListener("click", () => accountDialog.close());
+document.querySelector("[data-account-logout]").addEventListener("click", () => {
+  demoAccountSession = null;
+  updateAccountView();
+});
 accountDialog.addEventListener("click", (event) => {
   if (event.target === accountDialog) accountDialog.close();
 });
@@ -403,6 +442,17 @@ document.querySelectorAll(".checkout-form, .contact-form, .account-form").forEac
       }
 
       const isRegistration = form.dataset.accountForm === "register";
+      if (isAccountForm) {
+        const email = form.querySelector('[name="email"]').value.trim();
+        const registeredName = form.querySelector('[name="name"]')?.value.trim();
+        demoAccountSession = {
+          name: registeredName || email.split("@")[0] || "Zákazník",
+          email,
+        };
+        form.reset();
+        updateAccountView();
+      }
+
       document.querySelector("#success-title").textContent = isCheckoutForm
         ? "Ďakujeme za objednávku!"
         : isContactForm

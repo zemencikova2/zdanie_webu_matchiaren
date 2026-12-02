@@ -264,6 +264,7 @@ button {
 }
 
 .profile-icon {
+  position: relative;
   width: 36px;
   height: 36px;
   border: 1px solid #cbd4c3;
@@ -276,6 +277,32 @@ button {
 .profile-icon svg {
   width: 26px;
   height: 26px;
+}
+
+.profile-status-check {
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  width: 15px;
+  height: 15px;
+  display: none;
+  place-items: center;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #4c8a4c;
+  color: #fff;
+  font: 700 10px/1 Arial, sans-serif;
+}
+
+.profile-icon.is-signed-in {
+  border-color: #4c8a4c;
+  background: #4c8a4c;
+  color: #fff;
+  box-shadow: 0 0 0 3px rgb(76 138 76 / 14%);
+}
+
+.profile-icon.is-signed-in .profile-status-check {
+  display: grid;
 }
 
 .profile-icon:hover {
@@ -2947,6 +2974,38 @@ legend,
   gap: 28px;
   margin-bottom: 18px;
   border-bottom: 1px solid var(--line);
+}
+
+.account-tabs[hidden],
+.account-session[hidden] {
+  display: none;
+}
+
+.account-session {
+  padding: 18px 16px;
+  border: 1px solid #d5dfcc;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  background: rgb(237 241 229 / 76%);
+  color: #4f5448;
+  text-align: center;
+}
+
+.account-session p {
+  margin: 0 0 8px;
+}
+
+.account-session p strong {
+  color: var(--green-dark);
+}
+
+.account-session [data-account-email] {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.account-session .button {
+  margin-top: 8px;
 }
 
 .account-tabs button {

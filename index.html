@@ -10,8 +10,8 @@
     />
     <title>Matchiareň — Objav pravú chuť Matchy</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="stylesheet" href="styles.css?v=164" />
-    <script src="script.js?v=147" defer></script>
+    <link rel="stylesheet" href="styles.css?v=165" />
+    <script src="script.js?v=148" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#obsah">Preskočiť na obsah</a>
@@ -63,6 +63,7 @@
             <circle cx="12" cy="8" r="3" />
             <path d="M5 20c.4-3.6 3.3-6 7-6s6.6 2.4 7 6" />
           </svg>
+          <span class="profile-status-check" aria-hidden="true">✓</span>
         </button>
       </div>
     </header>
@@ -569,6 +570,11 @@
       <div class="account-tabs" role="tablist" aria-label="Účet">
         <button type="button" role="tab" aria-selected="true" data-account-tab="login">Prihlásenie</button>
         <button type="button" role="tab" aria-selected="false" data-account-tab="register">Registrácia</button>
+      </div>
+      <div class="account-session" data-account-session hidden>
+        <p>Ukážkovo prihlásený ako <strong data-account-name></strong></p>
+        <p data-account-email></p>
+        <button class="button button-primary" type="button" data-account-logout>Odhlásiť sa</button>
       </div>
       <form class="account-form" data-account-form="login">
         <label>E-mail<input type="email" name="email" autocomplete="email" placeholder="Zadajte svoj e-mail" required /></label>
