@@ -63,9 +63,23 @@ const products = [
   { id: "granola", category: "produkty-z-matci", name: "Matcha granola 250 g", price: 7.9, image: "img/granola.png", showCatalogImage: true },
   { id: "chocolate", category: "produkty-z-matci", name: "Horúca čokoláda s matchou", price: 4.9, image: "img/cokolada.png", showCatalogImage: true },
   { id: "cookies", category: "produkty-z-matci", name: "Sušienky s matchou", price: 6.9, image: "img/susienky.png", showCatalogImage: true },
-  { id: "gift-prislusenstvo", category: "darceky", name: "Darčeková sada – Príslušenstvo", price: 44.9, image: "img/obr12.png", colors: true },
-  { id: "gift-matcha", category: "darceky", name: "Darčeková sada – Matcha prášky", price: 59.9, image: "img/obr7.png", colors: true },
-  { id: "gift-classic", category: "darceky", name: "Darčeková sada – Sladkosti", price: 29.9, image: "img/obr7.2.jpg" },
+  {
+    id: "gift-prislusenstvo",
+    category: "darceky",
+    name: "Darčeková sada – Príslušenstvo",
+    price: 44.9,
+    image: "img/zelena darčekova sada.png",
+    showCatalogImage: true,
+    colorImages: {
+      "Modrá": "img/modra darčekova sada.png",
+      "Ružová": "img/ružova darčekova sada.png",
+      "Žltá": "img/žlta darčekova sada.png",
+      "Hnedá": "img/hneda darčekova sada.png",
+      "Zelená": "img/zelena darčekova sada.png",
+    },
+  },
+  { id: "gift-matcha", category: "darceky", name: "Darčeková sada – Matcha prášky", price: 59.9, image: "img/darčekova sada prašky.png", showCatalogImage: true, colors: true },
+  { id: "gift-classic", category: "darceky", name: "Darčeková sada – Sladkosti", price: 29.9, image: "img/darčekova sada sladkosti.png", showCatalogImage: true },
 ];
 
 const categories = [
@@ -113,7 +127,7 @@ function renderCatalog(target, includePrices, includeCategoryIds) {
                       ? `<div class="product-meta"><span class="product-price">${formatPrice(product.price)}</span><button class="add-to-cart" type="button" data-add-to-cart="${product.id}" aria-label="Pridať ${product.name} do košíka"><span aria-hidden="true">+</span><span class="add-to-cart-label">do košíka</span></button></div>`
                       : ""}
                     ${(category.id === "prislusenstvo" && !["chasen", "chashaku", "sito"].includes(product.id)) || product.id === "gift-prislusenstvo"
-                      ? `<div class="color-options${["kyusu", "chawan", "sada-pomocok"].includes(product.id) ? ` ${product.id}-color-options` : ""}" role="radiogroup" aria-label="Dostupné farebné varianty">
+                      ? `<div class="color-options${["kyusu", "chawan", "sada-pomocok", "gift-prislusenstvo"].includes(product.id) ? ` ${product.id}-color-options` : ""}" role="radiogroup" aria-label="Dostupné farebné varianty">
                           ${product.colorImages
                             ? Object.entries(product.colorImages)
                                 .map(([colorName, image]) => `<button type="button" role="radio" aria-checked="false" aria-label="${colorName}" data-color-name="${colorName}" data-image="${image}"></button>`)

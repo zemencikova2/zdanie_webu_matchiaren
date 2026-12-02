@@ -1747,6 +1747,12 @@ h2 {
 .sada-pomocok-color-options button[data-color-name="Hnedá"] { background: #9a765c; }
 .sada-pomocok-color-options button[data-color-name="Zelená"] { background: #aebd99; }
 
+.gift-prislusenstvo-color-options button[data-color-name="Modrá"] { background: #9bbec5; }
+.gift-prislusenstvo-color-options button[data-color-name="Ružová"] { background: #dfa5b2; }
+.gift-prislusenstvo-color-options button[data-color-name="Žltá"] { background: #e7c98c; }
+.gift-prislusenstvo-color-options button[data-color-name="Hnedá"] { background: #9a765c; }
+.gift-prislusenstvo-color-options button[data-color-name="Zelená"] { background: #aebd99; }
+
 .color-options:hover,
 .color-options:focus-within {
   background: rgb(232 237 222 / 78%);
