@@ -566,6 +566,9 @@ button {
   padding: 9px 14px;
   border: 1px solid rgb(255 255 255 / 66%);
   border-radius: 999px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
   text-decoration: none;
   transition: background-color .18s ease, color .18s ease;
 }
@@ -579,6 +582,7 @@ button {
 .eyebrow {
   margin: 0 0 12px;
   color: #85877c;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 11px;
   letter-spacing: .12em;
 }
@@ -615,6 +619,7 @@ h2 {
 .hero-description {
   margin-bottom: 12px;
   color: var(--muted);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 15px;
   line-height: 1.5;
 }
@@ -2368,12 +2373,20 @@ legend,
   padding: 9px 22px;
   border: 0;
   cursor: pointer;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: 700;
 }
 
 .button-primary {
   justify-self: start;
   background: var(--green);
   color: white;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: 700;
 }
 
 .button-primary:hover {
@@ -2675,6 +2688,7 @@ legend,
   align-self: flex-start;
   margin-left: 45px;
   color: var(--green);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .02em;
@@ -2759,6 +2773,7 @@ legend,
   margin: 0;
   border-top: 1px solid #dcded1;
   color: #777a70;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 10px;
 }
 
