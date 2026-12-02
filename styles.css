@@ -871,6 +871,85 @@ h2 {
   text-align: center;
 }
 
+.page-view[data-page="kontakt"] .contact-heading {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  max-width: none;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 38px max(24px, calc((100vw - 760px) / 2));
+  margin: 0 0 36px;
+  border-block: 1px solid rgb(211 176 185 / 30%);
+  background:
+    radial-gradient(ellipse at 12% 50%, rgb(226 236 218 / 76%), transparent 34%),
+    radial-gradient(ellipse at 88% 50%, rgb(246 226 229 / 76%), transparent 34%),
+    linear-gradient(112deg, #fbf8f1 0%, #fffdfa 50%, #faf4f1 100%);
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.contact-flourish {
+  position: absolute;
+  top: 50%;
+  width: clamp(110px, 16vw, 180px);
+  height: auto;
+  overflow: visible;
+  fill: rgb(135 158 111 / 12%);
+  stroke: rgb(112 138 91 / 58%);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.contact-flourish-left {
+  left: max(8%, calc((100vw - 1120px) / 2));
+}
+
+.contact-flourish-right {
+  right: max(8%, calc((100vw - 1120px) / 2));
+  fill: rgb(215 156 135 / 12%);
+  stroke: rgb(188 137 132 / 58%);
+}
+
+.contact-flourish-right .contact-flower {
+  fill: rgb(215 156 135 / 24%);
+  stroke: rgb(188 137 132 / 64%);
+}
+
+.page-view[data-page="kontakt"] .contact-heading > .eyebrow,
+.page-view[data-page="kontakt"] .contact-heading > h1,
+.page-view[data-page="kontakt"] .contact-heading > .contact-intro {
+  position: relative;
+  z-index: 1;
+}
+
+.page-view[data-page="kontakt"] .contact-heading .eyebrow {
+  margin-bottom: 10px;
+  color: #738264;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.page-view[data-page="kontakt"] .contact-heading h1 {
+  margin-bottom: 12px;
+}
+
+.page-view[data-page="kontakt"] .contact-heading .contact-intro {
+  max-width: 600px;
+  margin: 0;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
 .page-view[data-page="priprava"] .section-heading {
   max-width: none;
   margin-left: 0;
@@ -1437,48 +1516,6 @@ h2 {
   box-shadow: 0 4px 10px rgb(49 69 43 / 7%);
 }
 
-.video-card {
-  height: 150px;
-  flex: 0 0 150px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 18px;
-  background: #e1e3d8;
-  color: var(--muted);
-  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.play-button {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  padding-left: 4px;
-  border: 1px solid var(--green);
-  border-radius: 50%;
-  background: var(--green);
-  color: #fff;
-  cursor: pointer;
-}
-
-.video-notice {
-  padding: 12px 16px;
-  margin: 20px 0 0;
-  background: var(--page-deep);
-  color: #5f6658;
-  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.65;
-  text-align: justify;
-  text-justify: inter-word;
-}
-
 .category-shortcuts {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1641,16 +1678,25 @@ h2 {
 }
 
 .product-photo-featured {
-  border: 5px solid #f7f7f1;
-  border-radius: 12px;
-  background: #f3ece3;
-  box-shadow: 0 8px 18px rgb(49 69 43 / 14%);
+  border: 1px solid #dce5d8;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 5px 14px rgb(49 69 43 / 10%);
 }
 
 .product-photo-featured .mock-photo-real {
-  border-radius: 6px;
-  background: #f7f7f1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  background: #ffffff;
   object-fit: contain;
+  object-position: center;
+}
+
+.product-group#prasky .product-photo-featured,
+.product-group#prasky .product-photo-featured .mock-photo-real {
+  background-color: #e8dcd5;
 }
 
 .product-name {
@@ -1835,7 +1881,7 @@ h2 {
   display: grid;
   grid-template-columns: .9fr 1.1fr;
   gap: 42px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .cart-panel,
@@ -1845,7 +1891,37 @@ h2 {
 }
 
 .cart-panel {
+  display: flex;
+  flex-direction: column;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+
+.cart-decoration {
+  margin: auto 0 0;
+  padding: 28px 8px 8px;
+  color: #647b56;
+  text-align: center;
+}
+
+.cart-decoration-art {
+  width: min(100%, 340px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.cart-decoration p {
+  margin: 2px 0 4px;
+  color: #526b48;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+}
+
+.cart-decoration span {
+  color: #858878;
+  font-size: 12px;
+  letter-spacing: .025em;
 }
 
 .cart-panel h2 {
@@ -3240,13 +3316,6 @@ legend,
     padding-right: 0;
   }
 
-  .video-card {
-    min-height: 115px;
-    padding: 10px;
-    font-size: 15px;
-    text-align: center;
-  }
-
   .category-shortcuts {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -3267,6 +3336,24 @@ legend,
   .order-layout {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .cart-decoration {
+    display: none;
+  }
+
+  .contact-flourish {
+    width: 72px;
+    opacity: .48;
+  }
+
+  .page-view[data-page="kontakt"] .contact-heading {
+    min-height: 205px;
+    padding-inline: 58px;
+  }
+
+  .page-view[data-page="kontakt"] .contact-heading .contact-intro {
+    font-size: 14px;
   }
 
   .contact-layout {
@@ -3362,6 +3449,15 @@ legend,
     padding-inline: 32px;
   }
 
+  .page-view[data-page="kontakt"] .contact-heading {
+    min-height: 220px;
+    padding-inline: 24px;
+  }
+
+  .contact-flourish {
+    display: none;
+  }
+
   .origin-layout {
     grid-template-columns: 1fr;
   }
@@ -3448,12 +3544,6 @@ legend,
   .guide-photo {
     width: 85%;
     margin-inline: auto;
-  }
-
-  .video-card {
-    min-height: 110px;
-    height: 110px;
-    flex-basis: 110px;
   }
 
   .product-grid {

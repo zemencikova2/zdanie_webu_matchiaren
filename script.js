@@ -317,11 +317,6 @@ document.addEventListener("click", (event) => {
     renderCart();
   }
 
-  const playButton = event.target.closest(".play-button");
-  if (playButton) {
-    document.querySelector(".video-notice").hidden = false;
-  }
-
   const accountTab = event.target.closest("[data-account-tab]");
   if (accountTab) {
     const selectedTab = accountTab.dataset.accountTab;
