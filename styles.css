@@ -1052,6 +1052,28 @@ h2 {
   color: #d98c9d;
 }
 
+.about-heading-icon {
+  width: 42px;
+  height: 42px;
+  display: inline-grid;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid rgb(120 148 71 / 24%);
+  border-radius: 50%;
+  background: #e9eee1;
+  color: var(--green-dark);
+}
+
+.about-heading-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .section-heading > p:last-child {
   margin-bottom: 0;
   color: var(--muted);
@@ -1100,6 +1122,9 @@ h2 {
 }
 
 .origin-layout h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 14px;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   color: var(--green-dark);
@@ -1195,7 +1220,7 @@ h2 {
   z-index: 1;
   max-width: 130px;
   padding: 4px;
-  background: var(--page);
+  background: transparent;
   color: #5f6658;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 15px;
@@ -1234,6 +1259,10 @@ h2 {
 }
 
 .benefits h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   margin-bottom: 7px;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   color: var(--green-dark);
@@ -1353,6 +1382,9 @@ h2 {
 }
 
 .matcha-types > h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 32px;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   color: var(--green-dark);
