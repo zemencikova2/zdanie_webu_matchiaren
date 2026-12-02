@@ -1729,6 +1729,24 @@ h2 {
 .color-options button:nth-child(4) { background: #9bbec5; }
 .color-options button:nth-child(5) { background: #b99d83; }
 
+.kyusu-color-options button[data-color-name="Modrá"] { background: #9bbec5; }
+.kyusu-color-options button[data-color-name="Ružová"] { background: #dfa5b2; }
+.kyusu-color-options button[data-color-name="Žltá"] { background: #e7c98c; }
+.kyusu-color-options button[data-color-name="Hnedá"] { background: #9a765c; }
+.kyusu-color-options button[data-color-name="Zelená"] { background: #aebd99; }
+
+.chawan-color-options button[data-color-name="Modrá"] { background: #9bbec5; }
+.chawan-color-options button[data-color-name="Ružová"] { background: #dfa5b2; }
+.chawan-color-options button[data-color-name="Žltá"] { background: #e7c98c; }
+.chawan-color-options button[data-color-name="Hnedá"] { background: #9a765c; }
+.chawan-color-options button[data-color-name="Zelená"] { background: #aebd99; }
+
+.sada-pomocok-color-options button[data-color-name="Modrá"] { background: #9bbec5; }
+.sada-pomocok-color-options button[data-color-name="Ružová"] { background: #dfa5b2; }
+.sada-pomocok-color-options button[data-color-name="Žltá"] { background: #e7c98c; }
+.sada-pomocok-color-options button[data-color-name="Hnedá"] { background: #9a765c; }
+.sada-pomocok-color-options button[data-color-name="Zelená"] { background: #aebd99; }
+
 .color-options:hover,
 .color-options:focus-within {
   background: rgb(232 237 222 / 78%);
@@ -1766,6 +1784,10 @@ h2 {
   background: #eeeee7;
 }
 
+.cart-panel {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+
 .cart-panel h2 {
   display: flex;
   align-items: center;
@@ -1785,7 +1807,7 @@ h2 {
 
 .cart-row {
   display: grid;
-  grid-template-columns: 72px 1fr auto;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   padding-block: 11px;
@@ -1793,13 +1815,21 @@ h2 {
 }
 
 .cart-row .mock-photo {
-  width: 72px;
-  border-width: 3px;
-  aspect-ratio: 1.25;
+  width: 90px;
+  border: 2px solid #e1e4d8;
+  border-radius: 12px;
+  background: #fffefa;
+  box-shadow: 0 3px 9px rgb(49 69 43 / 9%);
+  aspect-ratio: 1;
 }
 
 .cart-row .mock-photo::before {
-  inset: 1px;
+  inset: 2px;
+  border-radius: 8px;
+}
+
+.cart-row .mock-photo-real {
+  object-fit: contain;
 }
 
 .cart-row h3 {

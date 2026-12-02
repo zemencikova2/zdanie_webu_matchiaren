@@ -6,10 +6,52 @@ const cart = new Map();
 const products = [
   { id: "chasen", category: "prislusenstvo", name: "Chasen – bambusová metlička", price: 12.9, image: "img/chasen.png", showCatalogImage: true },
   { id: "chashaku", category: "prislusenstvo", name: "Chashaku – bambusová lyžička", price: 4.9, image: "img/chashaku.png", showCatalogImage: true },
-  { id: "chawan", category: "prislusenstvo", name: "Chawan – miska na matchu", price: 18.9, image: "img/obr17.png" },
+  {
+    id: "chawan",
+    category: "prislusenstvo",
+    name: "Chawan – miska na matchu",
+    price: 18.9,
+    image: "img/zeleny chawan.png",
+    showCatalogImage: true,
+    colorImages: {
+      "Modrá": "img/modry chawan.png",
+      "Ružová": "img/ružovy chawan.png",
+      "Žltá": "img/žlty chawan.png",
+      "Hnedá": "img/hnedy chawan.png",
+      "Zelená": "img/zeleny chawan.png",
+    },
+  },
   { id: "sito", category: "prislusenstvo", name: "Sito na matchu", price: 5.9, image: "img/sito.png", showCatalogImage: true },
-  { id: "kyusu", category: "prislusenstvo", name: "Kyusu – čajová kanvička", price: 8.9, image: "img/obr20.png" },
-  { id: "sada-pomocok", category: "prislusenstvo", name: "Sada – set príslušenstva", price: 39.9, image: "img/obr19.png" },
+  {
+    id: "kyusu",
+    category: "prislusenstvo",
+    name: "Kyusu – čajová kanvička",
+    price: 8.9,
+    image: "img/zeleny kyusu.png",
+    showCatalogImage: true,
+    colorImages: {
+      "Modrá": "img/modry kyusu.png",
+      "Ružová": "img/ružovy kyusu.png",
+      "Žltá": "img/žlty kyusu.png",
+      "Hnedá": "img/hnedy kyusu.png",
+      "Zelená": "img/zeleny kyusu.png",
+    },
+  },
+  {
+    id: "sada-pomocok",
+    category: "prislusenstvo",
+    name: "Sada – set príslušenstva",
+    price: 39.9,
+    image: "img/zelena sada.png",
+    showCatalogImage: true,
+    colorImages: {
+      "Modrá": "img/modra sada.png",
+      "Ružová": "img/ružova sada.png",
+      "Žltá": "img/žlta sada.png",
+      "Hnedá": "img/hneda sada.png",
+      "Zelená": "img/zelena sada.png",
+    },
+  },
   { id: "ceremonial", category: "prasky", name: "Ceremonial Grade", price: 24.9, caption: "Jemná a najvyššej kvality", image: "img/ceremonial.png", showCatalogImage: true },
   { id: "premium", category: "prasky", name: "Premium Grade", price: 18.9, caption: "Vyvážená chuť", image: "img/premium.png", showCatalogImage: true },
   { id: "culinary", category: "prasky", name: "Culinary Grade", price: 12.9, caption: "Na varenie a pečenie", image: "img/culinary.png", showCatalogImage: true },
@@ -21,9 +63,9 @@ const products = [
   { id: "granola", category: "produkty-z-matci", name: "Matcha granola 250 g", price: 7.9, image: "img/granola.png", showCatalogImage: true },
   { id: "chocolate", category: "produkty-z-matci", name: "Horúca čokoláda s matchou", price: 4.9, image: "img/cokolada.png", showCatalogImage: true },
   { id: "cookies", category: "produkty-z-matci", name: "Sušienky s matchou", price: 6.9, image: "img/susienky.png", showCatalogImage: true },
-  { id: "gift-prislusenstvo", category: "darceky", name: "Darčeková sada – Príslušenstvo", price: 44.9, colors: true },
-  { id: "gift-matcha", category: "darceky", name: "Darčeková sada – Matcha prášky", price: 59.9, colors: true },
-  { id: "gift-classic", category: "darceky", name: "Darčeková sada – Sladkosti", price: 29.9 },
+  { id: "gift-prislusenstvo", category: "darceky", name: "Darčeková sada – Príslušenstvo", price: 44.9, image: "img/obr12.png", colors: true },
+  { id: "gift-matcha", category: "darceky", name: "Darčeková sada – Matcha prášky", price: 59.9, image: "img/obr7.png", colors: true },
+  { id: "gift-classic", category: "darceky", name: "Darčeková sada – Sladkosti", price: 29.9, image: "img/obr7.2.jpg" },
 ];
 
 const categories = [
@@ -71,12 +113,16 @@ function renderCatalog(target, includePrices, includeCategoryIds) {
                       ? `<div class="product-meta"><span class="product-price">${formatPrice(product.price)}</span><button class="add-to-cart" type="button" data-add-to-cart="${product.id}" aria-label="Pridať ${product.name} do košíka"><span aria-hidden="true">+</span><span class="add-to-cart-label">do košíka</span></button></div>`
                       : ""}
                     ${(category.id === "prislusenstvo" && !["chasen", "chashaku", "sito"].includes(product.id)) || product.id === "gift-prislusenstvo"
-                      ? `<div class="color-options" role="radiogroup" aria-label="Dostupné farebné varianty">
-                          <button type="button" role="radio" aria-checked="false" aria-label="Ružová" data-color-name="Ružová"></button>
+                      ? `<div class="color-options${["kyusu", "chawan", "sada-pomocok"].includes(product.id) ? ` ${product.id}-color-options` : ""}" role="radiogroup" aria-label="Dostupné farebné varianty">
+                          ${product.colorImages
+                            ? Object.entries(product.colorImages)
+                                .map(([colorName, image]) => `<button type="button" role="radio" aria-checked="false" aria-label="${colorName}" data-color-name="${colorName}" data-image="${image}"></button>`)
+                                .join("")
+                            : `<button type="button" role="radio" aria-checked="false" aria-label="Ružová" data-color-name="Ružová"></button>
                           <button type="button" role="radio" aria-checked="false" aria-label="Žltá" data-color-name="Žltá"></button>
                           <button type="button" role="radio" aria-checked="false" aria-label="Zelená" data-color-name="Zelená"></button>
                           <button type="button" role="radio" aria-checked="false" aria-label="Modrá" data-color-name="Modrá"></button>
-                          <button type="button" role="radio" aria-checked="false" aria-label="Oranžovo-hnedá" data-color-name="Oranžovo-hnedá"></button>
+                          <button type="button" role="radio" aria-checked="false" aria-label="Oranžovo-hnedá" data-color-name="Oranžovo-hnedá"></button>`}
                         </div>`
                       : ""}
                   </article>`,
@@ -140,7 +186,7 @@ function renderCart() {
       const product = products.find((item) => item.id === id);
       return `
         <article class="cart-row">
-          ${photoMarkup(`Ilustračný obrázok produktu ${product.name}`, product.image)}
+          ${photoMarkup(`Ilustračný obrázok produktu ${product.name}`, product.colorImages?.[colorName] || product.image)}
           <div>
             <h3>${product.name}</h3>
             ${colorName ? `<p class="cart-color"><span class="cart-color-dot" data-cart-color="${colorName}"></span>Farba: ${colorName}</p>` : ""}
@@ -188,6 +234,13 @@ document.addEventListener("click", (event) => {
       option.setAttribute("aria-checked", String(isSelected));
       option.classList.toggle("is-selected", isSelected);
     });
+
+    if (colorOption.dataset.image) {
+      const productName = colorOption.closest(".product-card").querySelector(".product-name").textContent;
+      const productImage = colorOption.closest(".product-card").querySelector(".product-photo-featured img");
+      productImage.src = colorOption.dataset.image;
+      productImage.alt = `Ilustračný obrázok produktu ${productName} – ${colorOption.dataset.colorName}`;
+    }
   }
 
   const addButton = event.target.closest("[data-add-to-cart]");
@@ -225,12 +278,42 @@ document.addEventListener("click", (event) => {
   }
 });
 
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.isComposing) return;
+
+  const currentField = event.target;
+  if (!(currentField instanceof HTMLInputElement) || ["button", "checkbox", "file", "hidden", "image", "radio", "reset", "submit"].includes(currentField.type)) {
+    return;
+  }
+
+  const form = currentField.form;
+  if (!form) return;
+
+  const fields = [...form.querySelectorAll(
+    'input:not([type="button"]):not([type="checkbox"]):not([type="file"]):not([type="hidden"]):not([type="image"]):not([type="radio"]):not([type="reset"]):not([type="submit"]), textarea, select',
+  )].filter((field) => !field.disabled && !field.readOnly && field.getClientRects().length > 0);
+  const currentIndex = fields.indexOf(currentField);
+  if (currentIndex === -1 || currentIndex === fields.length - 1) return;
+
+  event.preventDefault();
+  if (currentField.reportValidity()) fields[currentIndex + 1].focus();
+});
+
 const accountDialog = document.querySelector(".account-dialog");
 const successDialog = document.querySelector(".success-dialog");
+let pendingCheckoutReset = false;
 document.querySelector("[data-open-account]").addEventListener("click", () => accountDialog.showModal());
 document.querySelector("[data-close-account]").addEventListener("click", () => accountDialog.close());
 accountDialog.addEventListener("click", (event) => {
   if (event.target === accountDialog) accountDialog.close();
+});
+successDialog.addEventListener("close", () => {
+  if (!pendingCheckoutReset) return;
+
+  cart.clear();
+  document.querySelector(".checkout-form").reset();
+  renderCart();
+  pendingCheckoutReset = false;
 });
 
 document.querySelectorAll("[data-close-success]").forEach((button) => {
@@ -252,6 +335,10 @@ document.querySelectorAll(".checkout-form, .contact-form, .account-form").forEac
     const isCheckoutForm = form.classList.contains("checkout-form");
     const isContactForm = form.classList.contains("contact-form");
     if (isAccountForm || isCheckoutForm || isContactForm) {
+      if (isCheckoutForm) {
+        pendingCheckoutReset = true;
+      }
+
       const isRegistration = form.dataset.accountForm === "register";
       document.querySelector("#success-title").textContent = isCheckoutForm
         ? "Ďakujeme za objednávku!"
