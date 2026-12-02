@@ -2,6 +2,10 @@ const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
 const pages = [...document.querySelectorAll("[data-page]")];
 const cart = new Map();
+const cartNotification = document.querySelector("#cart-notification");
+const clearCartButton = document.querySelector("[data-open-clear-cart]");
+const clearCartDialog = document.querySelector(".clear-cart-dialog");
+let cartNotificationTimeout;
 
 const products = [
   { id: "chasen", category: "prislusenstvo", name: "Chasen – bambusová metlička", price: 12.9, image: "img/chasen.png", showCatalogImage: true },
@@ -126,7 +130,7 @@ function renderCatalog(target, includePrices, includeCategoryIds) {
                     ${includePrices
                       ? `<div class="product-meta"><span class="product-price">${formatPrice(product.price)}</span><button class="add-to-cart" type="button" data-add-to-cart="${product.id}" aria-label="Pridať ${product.name} do košíka"><span aria-hidden="true">+</span><span class="add-to-cart-label">do košíka</span></button></div>`
                       : ""}
-                    ${(category.id === "prislusenstvo" && !["chasen", "chashaku", "sito"].includes(product.id)) || product.id === "gift-prislusenstvo"
+                    ${(category.id === "prislusenstvo" && !["chasen", "chashaku", "sito"].includes(product.id)) || product.colors || product.colorImages
                       ? `<div class="color-options${["kyusu", "chawan", "sada-pomocok", "gift-prislusenstvo"].includes(product.id) ? ` ${product.id}-color-options` : ""}" role="radiogroup" aria-label="Dostupné farebné varianty">
                           ${product.colorImages
                             ? Object.entries(product.colorImages)
@@ -194,6 +198,7 @@ function renderCart() {
   document.querySelector(".cart-count").textContent = count;
   document.querySelector("#cart-total").textContent = formatPrice(total);
   cartEmpty.hidden = count > 0;
+  clearCartButton.hidden = count === 0;
   cartItems.innerHTML = [...cart.entries()]
     .map(([key, quantity]) => {
       const [id, colorName] = key.split("::");
@@ -217,10 +222,32 @@ function renderCart() {
     .join("");
 }
 
+function displayCartNotification(message, type) {
+  cartNotification.classList.toggle("is-warning", type === "warning");
+  cartNotification.textContent = message;
+  cartNotification.hidden = false;
+  clearTimeout(cartNotificationTimeout);
+  cartNotificationTimeout = setTimeout(() => {
+    cartNotification.hidden = true;
+    cartNotification.classList.remove("is-warning");
+  }, 3000);
+}
+
+function showCartNotification(product, colorName) {
+  const count = [...cart.values()].reduce((total, quantity) => total + quantity, 0);
+  const selectedColor = colorName ? ` – ${colorName}` : "";
+  const itemLabel = count === 1 ? "produkt" : count >= 2 && count <= 4 ? "produkty" : "produktov";
+  displayCartNotification(
+    `Produkt bol úspešne pridaný do košíka: ${product.name}${selectedColor}. V košíku je ${count} ${itemLabel}.`,
+    "success",
+  );
+}
+
 function addToCart(productId, colorName = "") {
   const key = colorName ? `${productId}::${colorName}` : productId;
   cart.set(key, (cart.get(key) || 0) + 1);
   renderCart();
+  showCartNotification(products.find((product) => product.id === productId), colorName);
 }
 
 window.addEventListener("hashchange", showPage);
@@ -243,6 +270,13 @@ document.addEventListener("click", (event) => {
   const colorOption = event.target.closest(".color-options button");
   if (colorOption) {
     const options = colorOption.closest(".color-options");
+    options.classList.remove("needs-color");
+    if (cartNotification.classList.contains("is-warning")) {
+      cartNotification.hidden = true;
+      cartNotification.classList.remove("is-warning");
+      clearTimeout(cartNotificationTimeout);
+    }
+
     options.querySelectorAll("button").forEach((option) => {
       const isSelected = option === colorOption;
       option.setAttribute("aria-checked", String(isSelected));
@@ -261,6 +295,14 @@ document.addEventListener("click", (event) => {
   if (addButton) {
     const productCard = addButton.closest(".product-card");
     const selectedColor = productCard?.querySelector('.color-options button[aria-checked="true"]');
+    const colorOptions = productCard?.querySelector(".color-options");
+    if (colorOptions && !selectedColor) {
+      colorOptions.classList.add("needs-color");
+      colorOptions.querySelector("button")?.focus();
+      displayCartNotification("Najskôr si, prosím, vyberte farbu produktu.", "warning");
+      return;
+    }
+
     addToCart(addButton.dataset.addToCart, selectedColor?.dataset.colorName || "");
   }
 
@@ -290,6 +332,18 @@ document.addEventListener("click", (event) => {
       form.hidden = form.dataset.accountForm !== selectedTab;
     });
   }
+});
+
+clearCartButton.addEventListener("click", () => {
+  if (cart.size > 0) clearCartDialog.showModal();
+});
+document.querySelector("[data-cancel-clear-cart]").addEventListener("click", () => {
+  clearCartDialog.close();
+});
+document.querySelector("[data-confirm-clear-cart]").addEventListener("click", () => {
+  cart.clear();
+  renderCart();
+  clearCartDialog.close();
 });
 
 document.addEventListener("keydown", (event) => {

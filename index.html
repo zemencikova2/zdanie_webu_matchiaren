@@ -10,8 +10,8 @@
     />
     <title>Matchiareň — Objav pravú chuť Matchy</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="stylesheet" href="styles.css?v=154" />
-    <script src="script.js?v=143" defer></script>
+    <link rel="stylesheet" href="styles.css?v=157" />
+    <script src="script.js?v=146" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#obsah">Preskočiť na obsah</a>
@@ -337,6 +337,7 @@
               <div id="cart-items"></div>
               <p class="cart-empty">Tvoj košík je zatiaľ prázdny. Objav matchu, ktorá ti spraví deň. <a href="#produkty">Prezrieť produkty <span aria-hidden="true">→</span></a></p>
               <p class="cart-total"><span class="cart-total-label">Spolu</span><strong id="cart-total">0,00 €</strong></p>
+              <button class="clear-cart-button" type="button" data-open-clear-cart hidden>Odstrániť všetky položky z košíka</button>
             </section>
             <form class="checkout-form">
               <fieldset>
@@ -565,6 +566,15 @@
       <h2 id="success-title"></h2>
       <p id="success-message"></p>
       <button class="button button-primary" type="button" data-success-action>Pokračovať</button>
+    </dialog>
+    <p id="cart-notification" class="cart-notification" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+    <dialog class="clear-cart-dialog" aria-labelledby="clear-cart-title" aria-describedby="clear-cart-message">
+      <h2 id="clear-cart-title">Vyprázdniť košík?</h2>
+      <p id="clear-cart-message">Naozaj chcete odstrániť všetky položky z košíka?</p>
+      <div class="clear-cart-actions">
+        <button class="clear-cart-cancel" type="button" data-cancel-clear-cart>Nie, ponechať</button>
+        <button class="button button-primary" type="button" data-confirm-clear-cart>Áno, odstrániť všetko</button>
+      </div>
     </dialog>
   </body>
 </html>

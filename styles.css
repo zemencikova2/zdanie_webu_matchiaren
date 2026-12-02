@@ -316,6 +316,48 @@ button {
   line-height: 1;
 }
 
+.cart-notification {
+  position: fixed;
+  z-index: 20;
+  right: 20px;
+  bottom: 20px;
+  width: max-content;
+  max-width: min(380px, calc(100vw - 40px));
+  padding: 14px 18px;
+  border: 1px solid #c8d6bf;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f8fbf4, #e8efe2);
+  color: var(--green-dark);
+  box-shadow: 0 8px 24px rgb(49 69 43 / 18%);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.cart-notification:not([hidden]) {
+  animation: cart-notification-enter .2s ease-out;
+}
+
+.cart-notification.is-warning {
+  border-color: #d6a27e;
+  background: linear-gradient(135deg, #fff8f1, #f8e7d8);
+  color: #78452e;
+}
+
+@keyframes cart-notification-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .menu-toggle {
   display: none;
 }
@@ -1777,6 +1819,18 @@ h2 {
   transform: scale(1.24);
 }
 
+.color-options.needs-color {
+  background: #fff0e8;
+  box-shadow: 0 0 0 2px #c46b48, 0 5px 16px rgb(157 77 48 / 22%);
+  animation: color-required-pulse 1s ease-in-out 2;
+}
+
+@keyframes color-required-pulse {
+  50% {
+    box-shadow: 0 0 0 4px #c46b48, 0 5px 18px rgb(157 77 48 / 28%);
+  }
+}
+
 .order-layout {
   display: grid;
   grid-template-columns: .9fr 1.1fr;
@@ -1952,6 +2006,97 @@ h2 {
   font-size: 20px;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
+}
+
+.clear-cart-button {
+  display: block;
+  padding: 7px 0;
+  margin: 10px 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #8a5548;
+  cursor: pointer;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color .18s ease, text-decoration-color .18s ease;
+}
+
+.clear-cart-button[hidden] {
+  display: none;
+}
+
+.clear-cart-button:hover,
+.clear-cart-button:focus-visible {
+  color: #713e34;
+  text-decoration-color: currentColor;
+}
+
+.clear-cart-button:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #c46b48;
+  outline-offset: 3px;
+}
+
+.clear-cart-dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: 28px;
+  border: 1px solid #d6d0c5;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fbfaf4 0%, var(--page) 62%, #f1eee3 100%);
+  color: var(--ink);
+  box-shadow: 0 18px 55px rgb(26 31 22 / 24%);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+
+.clear-cart-dialog::backdrop {
+  background: rgb(26 31 22 / 48%);
+}
+
+.clear-cart-dialog h2 {
+  margin: 0 0 10px;
+  color: var(--green-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+}
+
+.clear-cart-dialog p {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+
+.clear-cart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.clear-cart-actions .button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: 999px;
+}
+
+.clear-cart-cancel {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid #c9cdbf;
+  border-radius: 999px;
+  background: #fffefa;
+  color: var(--green-dark);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.clear-cart-cancel:hover,
+.clear-cart-cancel:focus-visible {
+  border-color: #8da275;
+  background: #edf1e5;
 }
 
 .checkout-form,
@@ -3399,6 +3544,14 @@ legend,
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .cart-notification:not([hidden]) {
+    animation: none;
+  }
+
+  .color-options.needs-color {
+    animation: none;
   }
 
   .brand-mark {
